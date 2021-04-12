@@ -99,7 +99,7 @@ Create the definition of the button that selects the tool when clicked inside of
             }
         ],
         "draggable": true
-    },
+    }
 }
 ```
 
