@@ -1,0 +1,130 @@
+Tools can be used to manipulate the image canvas or run simple one-time actions.
+
+## Tool Group Configuration
+
+All tools are organized into groups. Although, some tool groups may only have 1 tool inside them in which case that tool is automatically selected. The first step to creating a tool is deciding both the tool name and tool group name.
+
+Modify [src/config/tool-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/tool-groups.json) to add the basic definition for your tool and tool group.
+
+Example tool-groups.json
+
+```
+{
+    "exampleGroup": {
+        "name": "Example Tool Group",
+        "description": "This description will show when the user searches for the tool.",
+        "tools": {
+            "exampleTool": {
+                "name": "Example Tool",
+                "description": "This description will show when the user searches for the tool.",
+                "controller": "example-tool"
+            }
+        }
+    }
+}
+```
+
+In this example, "exampleGroup" and "exampleTool" are programmatic identifiers for the tool group and tool respectively, that will be used to select the tool.
+
+The "controller" property is the filename (without extension) of a typescript file in [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers) that handles user interaction with the image canvas when the tool is selected. In this example, since the controller is called "example-tool", it will look for the file `src/canvas/controllers/example-tool.ts`.
+
+## Tool Canvas Controller
+
+Canvas controllers are located at [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
+
+Example `example-tool.ts` file:
+
+```
+import BaseCanvasController from './base';
+
+export default class ExampleToolController extends BaseCanvasController {
+    constructor() {
+        super();
+    }
+
+    onPointerDown(e: PointerEvent): void {
+        super.onPointerDown(e);
+        // Fires when a mouse, touch, or pen is pressed down on the canvas.
+    }
+
+    onMultiTouchDown() {
+        super.onMultiTouchDown();
+        // Fires when the user taps multiple fingers at the same time.
+        // The this.touches property will have a list of touches with information on their page position.
+    }
+
+    onMultiTouchUp() {
+        super.onMultiTouchUp();
+        // Fires when the user releases all fingers after onMultiTouchDown() was fired.
+    }
+
+    onPointerMove(e: PointerEvent): void {
+        super.onPointerMove(e);
+        // Fires when a mouse, touch, or pen moves across the canvas.
+    }
+
+    onPointerUp(e: PointerEvent): void {
+        super.onPointerUp(e);
+        // Fires when a mouse, touch, or pen is released from the canvas.
+    }
+
+    onWheel(e: WheelEvent): void {
+        super.onWheel(e);
+        // Fires when the mouse or touchpad wheel is scrolled on the canvas.
+    }
+}
+```
+
+The `BaseCanvasController` class provides a lot of functionality for tracking inputs across the canvas, all you need to do is override the callback methods and make sure to take window.devicePixelRatio into account when determining canvas position.
+
+## Adding a UI Shortcut to Select the Tool
+
+So far everything that has been done has programmatically defined the tool functionality. You may want to add an icon that the user can click to select the tool. This is done in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json) and [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/default-dnd-layout.json).
+
+Create the definition of the button that selects the tool when clicked inside of [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json).
+
+```
+{
+    "exampleTool": {
+        "name": "Example Tool",
+        "controls": [
+            {
+                "type": "button",
+                "icon": "bi bi-wrench",
+                "label": "Example Tool",
+                "action": {
+                    "type": "toolGroup",
+                    "target": "exampleGroup"
+                }
+            }
+        ],
+        "draggable": true
+    },
+}
+```
+
+This creates a button that displays the bootstrap wrench icon inside of it. When the user hovers their mouse over the button, the label "Example Tool" will display.
+
+The "action" object defines what happens when the button is clicked. In this case, we assign it to the "exampleGroup" that we created earlier  in `src/config/tool-groups.json`. When the user clicks the icon, the first tool in that group will be selected. Other tools may be selected by right clicking on the icon or clicking it again after the group is already selected.
+
+Finally, this shortcut group defined above needs to be added to the overall application layout in [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/default-dnd-layout.json).
+
+```
+{
+    "dndLayout": {
+        "header": [
+            {
+                "type": "menuBar",
+                "actionGroupLayout": {
+                    "start": [
+                        "exampleTool"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+```
+
+I won't cover the specifics of this file here, but add the tool to one of the "start", "center", or "end" arrays. "exampleTool" in this case is the name of the shortcut defined in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json).
