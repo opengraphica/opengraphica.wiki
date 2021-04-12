@@ -1,4 +1,4 @@
-Tools can be used to manipulate the image canvas or run simple one-time actions.
+Tools can be used to manipulate the image canvas with positional mouse/touch/pen input.
 
 ## Tool Group Configuration
 
