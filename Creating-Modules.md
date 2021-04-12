@@ -21,7 +21,7 @@ Example `module-groups.json`:
                 }
             },
             "exampleUiModule": {
-                "name": "Example Function Call",
+                "name": "Example UI Modal Dialog",
                 "description": "This description displays when the user searches for the module.",
                 "action": {
                     "type": "ui",
