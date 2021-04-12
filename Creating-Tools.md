@@ -30,7 +30,7 @@ The "controller" property is the filename (without extension) of a typescript fi
 
 ## Tool Canvas Controller
 
-Canvas controllers are located at [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
+Canvas controllers are used to manipulate the image layers based on user input. Canvas controllers are located at [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
 
 Example `example-tool.ts` file:
 
