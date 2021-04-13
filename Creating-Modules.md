@@ -59,6 +59,8 @@ runModule('exampleGroup', 'exampleFunctionModule');
 runModule('exampleGroup', 'exampleUiModule');
 ```
 
+You should use this command instead of importing the module directly because it splits the Webpack build and imports the module at runtime. This drastically speeds up how fast the OpenGraphica initially loads.
+
 ## Creating Function Modules
 
 Inside of the [src/modules](https://github.com/opengraphica/opengraphica/tree/master/src/modules) folder, create a folder (or reuse an existing folder) for your module group. In our `module-groups.json` example above, we would name this folder `example-group`.
