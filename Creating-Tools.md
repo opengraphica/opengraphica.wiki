@@ -77,6 +77,70 @@ export default class ExampleToolController extends BaseCanvasController {
 
 The `BaseCanvasController` class provides a lot of functionality for tracking inputs across the canvas, all you need to do is override the callback methods and make sure to take window.devicePixelRatio into account when determining canvas position.
 
+## Tool Canvas Overlay
+
+If the tool needs to draw a UI on top of the canvas, this is called an overlay. One or more overlays may be specified in the configuration. Tool overlays are optional.
+
+Example snippet of `tool-groups.json` configuration with an overlay:
+
+```
+"exampleTool": {
+    "name": "Example Tool",
+    "description": "This description will show when the user searches for the tool.",
+    "controller": "example-tool",
+    "overlays": [
+        "example-tool"
+    ]
+}
+```
+
+With this configuration, the application looks for the file `src/canvas/overlays/example-tool.vue`. That Vue component is placed on top of the canvas when the tool is active. It automatically rotates and scales with the canvas viewport.
+
+Usually overlays are drawn with DOM elements as that is more performance efficient when compared to creating a second large canvas image. In general the Vue component that displays as the overlay can do anything you want, though.
+
+In order to communicate between the overlay and controller, it is useful to have a separate file under `src/canvas/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically update the overlay UI.
+
+## Tool Settings Toolbar
+
+If the tool is complex enough to require additional settings to display while it is active, a toolbar may be used. Toolbars are optional.
+
+Example snippet of `tool-groups.json` configuration with a toolbar:
+
+```
+"exampleTool": {
+    "name": "Example Tool",
+    "description": "This description will show when the user searches for the tool.",
+    "controller": "example-tool",
+    "toolbar": {
+        "exclusive": false,
+        "position": "bottom",
+        "target": "example-tool"
+    }
+}
+```
+
+* **exclusive** - If this is true, only this toolbar will display while the tool is active, hiding all other UI. This is useful for tools such as Crop & Resize where it makes sense to focus only on the tool while it is active, with "Done" & "Cancel" buttons when the user is finished using the tool.
+* **position** - "top" or "bottom", placement of the toolbar on screen.
+* **target** - Partial name of the toolbar vue file in the `src/ui` folder that will be used as the toolbar's UI. "toolbar-" is automatically prefixed to the file name. In this example, the file `src/ui/toolbar-example-tool.vue` will be loaded.
+
+**There's one more step.**
+
+After modifying the configuration, you must take an additional step in modifying the file `src/ui/toolbar.vue` to add the toolbar to the list of required components.
+
+```
+    // ...
+
+    components: {
+        // ... other components will be listed here ...
+        
+        'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'toolbar-example-tool' */ `./toolbar-example-tool.vue`))
+    }
+
+    // ...
+```
+
+In order to communicate between the toolbar and controller, it is useful to have a separate file under `src/canvas/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically be shared with the toolbar.
+
 ## Adding a UI Shortcut to Select the Tool
 
 So far everything that has been done has programmatically defined the tool functionality. You may want to add an icon that the user can click to select the tool. This is done in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json) and [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/default-dnd-layout.json).
