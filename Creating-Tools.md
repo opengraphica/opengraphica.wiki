@@ -44,7 +44,7 @@ export default class ExampleToolController extends BaseCanvasController {
 
     onEnter() {
         super.onEnter();
-        // Fires when switching to this controller.
+        // Fires when switching to this tool from another tool.
     }
 
     onLeave {
