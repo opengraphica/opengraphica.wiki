@@ -42,6 +42,16 @@ export default class ExampleToolController extends BaseCanvasController {
         super();
     }
 
+    onEnter() {
+        super.onEnter();
+        // Fires when switching to this controller.
+    }
+
+    onLeave {
+        super.onEnter();
+        // Fires when leaving this controller (a different tool was selected).
+    }
+
     onPointerDown(e: PointerEvent): void {
         super.onPointerDown(e);
         // Fires when a mouse, touch, or pen is pressed down on the canvas.
