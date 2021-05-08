@@ -104,7 +104,15 @@ Example snippet of `tool-groups.json` configuration with an overlay:
 }
 ```
 
-With this configuration, the application looks for the file `src/canvas/overlays/example-tool.vue`. That Vue component is placed on top of the canvas when the tool is active. It automatically rotates and scales with the canvas viewport.
+With this configuration, the application looks for a Vue component with the name 'example-tool' which should be stored at `src/canvas/overlays/example-tool.vue`. That Vue component is placed on top of the canvas when the tool is active. It automatically rotates and scales with the canvas viewport.
+
+You must also modify `src/ui/app-canvas-overlays.vue` to add the overlay to the components list. Such as:
+
+```
+components: {
+    'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'canvas-overlay-example-tool' */ `../canvas/overlays/example-tool.vue`))
+},
+```
 
 Usually overlays are drawn with DOM elements as that is more performance efficient when compared to creating a second large canvas image. In general the Vue component that displays as the overlay can do anything you want, though.
 
