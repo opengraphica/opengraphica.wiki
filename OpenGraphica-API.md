@@ -49,3 +49,13 @@ OpenGraphica.emit('app.runModule', {
 ```
 
 After you have the blob, it's easy enough to convert to other formats [such as a data URL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL) depending on your use case.
+
+## Modifying editor preferences
+
+Any part of the editor which is configurable as a user preference can be changed, for example, disabling the "welcome screen" that shows when the editor starts.
+
+```js
+OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', value: false });
+```
+
+[Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
