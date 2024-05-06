@@ -1,3 +1,19 @@
+## Waiting for the editor's canvas to be ready for modification
+
+Before you attempt to do anything which could change editor's canvas (such as loading an image), you should check to make sure that it is ready for modification. This looks like:
+
+```js
+OpenGraphica.theme({
+    light: './css/main-light.css',
+    dark: './css/main-dark.css'
+}).then(() => {
+    OpenGraphica.mount('#opengraphica');
+    OpenGraphica.on('app.canvas.ready', () => {
+        // Put your code here!
+    });
+});
+```
+
 ## Loading images into the editor
 
 The best way to load images into the OpenGraphica editor is to pass File objects.
