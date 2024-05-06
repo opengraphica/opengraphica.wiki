@@ -89,4 +89,8 @@ OpenGraphica.emit('store.setPreference', {
 });
 ```
 
-You can combine this with the image export API to extract the image from the editor.
+When you set this preference, the "Export" and "Save As" options are removed, and replaced with a "Save" option which calls your custom function.
+
+![save button replacement](https://github.com/opengraphica/opengraphica/blob/master/docs/images/opengraphica-api-vendor-save-example.png?raw=true)
+
+You can combine this with the image export API described above to extract the image from the editor.
