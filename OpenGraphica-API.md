@@ -2,7 +2,7 @@
 
 The best way to load images into the OpenGraphica editor is to pass File objects.
 
-```
+```js
 const imageBlob = await (await fetch('/path/to/some/image.png')).blob();
 
 const myFiles = [
@@ -33,7 +33,7 @@ This example uses the [fetch API](https://developer.mozilla.org/en-US/docs/Web/A
 
 You can programmatically retrieve an export of the image the user is working on as a Blob object.
 
-```
+```js
 OpenGraphica.emit('app.runModule', {
     action: {
         type: 'function',
