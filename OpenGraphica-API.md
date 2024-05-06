@@ -5,7 +5,7 @@ Before you attempt to do anything which could change the editor's canvas (such a
 ```js
 OpenGraphica.theme({
     light: './css/main-light.css',
-    dark: './css/main-dark.css'
+    dark: './css/main-dark.css',
 }).then(() => {
     OpenGraphica.mount('#opengraphica');
     OpenGraphica.on('app.canvas.ready', () => {
