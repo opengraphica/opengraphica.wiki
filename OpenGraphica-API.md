@@ -1,3 +1,15 @@
+## Modifying editor preferences
+
+Any part of the editor which is configurable as a user preference can be changed, for example, disabling the "welcome screen" that shows when the editor starts.
+
+```js
+OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', value: false });
+```
+
+[Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
+
+You typically would want to change preferences before you call `OpenGraphica.mount()`, to ensure they take effect immediately on app load.
+
 ## Waiting for the editor's canvas to be ready for modification
 
 Before you attempt to do anything which could change the editor's canvas (such as loading an image), you should check to make sure that it is ready for modification. This looks like:
@@ -65,18 +77,6 @@ OpenGraphica.emit('app.runModule', {
 ```
 
 After you have the blob, it's easy enough to convert to other formats [such as a data URL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL) depending on your use case.
-
-## Modifying editor preferences
-
-Any part of the editor which is configurable as a user preference can be changed, for example, disabling the "welcome screen" that shows when the editor starts.
-
-```js
-OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', value: false });
-```
-
-[Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
-
-You typically would want to change preferences before you call `OpenGraphica.mount()`, to ensure they take effect immediately on app load.
 
 ## Implementing your own save function
 
