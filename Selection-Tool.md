@@ -1,0 +1,6 @@
+The selection tool allows the user to specify which areas of the canvas should be modified by the operations of other tools. It also allows cutting out specific parts of an image and pasting to new layers. Each tool needs to be coded to apply the selection mask to their editing process, it is not automatic.
+
+When a selection is made by the user dragging their mouse in the tool, a bitmap image the size of the working document is created called the "selection mask", where the white pixels are selected and black pixels are not. There are three selection mask images:
+1. Applied mask (appliedSelectionMask) - The selection that has already been applied by the user. It does not include the path the user is currently working on selecting. It is tracked in the edit history.
+2. Active mask (activeSelectionMask) - A preview of what appliedSelectionMask will look like when the selection shape is applied. It is not tracked in history.
+3. Selected layers mask preview (selectedLayersSelectionMaskPreview) - A preview of the selection mask including all the currently selected layers when the user enters the selection tool, for clarity. It is not tracked in history.
