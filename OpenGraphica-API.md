@@ -59,3 +59,5 @@ OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', valu
 ```
 
 [Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
+
+You typically would want to change preferences before you call `OpenGraphica.mount()`, to ensure they take effect immediately on app load.
