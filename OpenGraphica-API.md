@@ -1,6 +1,6 @@
 ## Waiting for the editor's canvas to be ready for modification
 
-Before you attempt to do anything which could change editor's canvas (such as loading an image), you should check to make sure that it is ready for modification. This looks like:
+Before you attempt to do anything which could change the editor's canvas (such as loading an image), you should check to make sure that it is ready for modification. This looks like:
 
 ```js
 OpenGraphica.theme({
