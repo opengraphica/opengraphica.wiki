@@ -104,3 +104,24 @@ OpenGraphica.emit('app.runModule', {
 This example uses the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) which abides by [CORS restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). It is possible to bypass CORS for display-purposes only, by [drawing an image to a canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image) then converting it to a File blob. This is not recommended, as it will restrict the OpenGraphica editor from being able to save/export an image. If you wish to bypass CORS restrictions, it would be best to write server-side code which can fetch images from other websites, then pass the images to the editor through your own domain.
 
 **Warning**: Make sure the [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types), such "image/png", "image/jpeg", "image/svg+xml" that you pass into the file constructor matches the actual file data you are trying to load!
+
+### Exporting images from the editor
+
+You can programmatically retrieve an export of the image the user is working on as a Blob object.
+
+```
+OpenGraphica.emit('app.runModule', {
+    action: {
+        type: 'function',
+        target: 'file/export.exportAsImage',
+    },
+    props: {
+        fileType: 'png', // Can be 'png', 'jpg', 'webp', 'gif', 'bmp', 'tiff' depending on browser support.
+        toBlob: true,
+    },
+    onSuccess: ({ blob }) => console.log('File successfully exported!', blob),
+    onError: (error) => console.log('Error exporting file...', error),
+});
+```
+
+After you have the blob, it's easy enough to convert to other formats [such as a data URL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL) depending on your use case.
