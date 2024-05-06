@@ -9,3 +9,7 @@ Welcome to the OpenGraphica wiki!
 
 - [Creating Modules](Creating-Modules) - Modules are functions or small UI dialogs that are meant to execute once then disappear.
 - [Creating Tools](Creating-Tools) - Tools are used to manipulate the image canvas with positional mouse/touch/pen input.
+
+## Technical Documentation
+
+- [Selection Tool](Selection-Tool) - Key details on how the selection tool is coded.
