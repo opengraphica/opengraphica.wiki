@@ -71,3 +71,34 @@ There is a "index.ejs" file inside of the "opengraphica" folder which looks some
 ```
 
 This is the template for the index.html file that is generated inside of the "www" build folder, which you can modify as needed. For example, you can probably already see here that the CSS themes that control how the application looks are declared here, and you can swap them out for your own.
+
+## OpenGraphica API
+
+### Loading images into the editor
+
+The best way to load images into the OpenGraphica editor is to pass File objects.
+
+```
+const imageBlob = await (await fetch('/path/to/some/image.png')).blob();
+
+const myFiles = [
+    new File([imageBlob], 'image.png', { type: 'image/png' }),
+];
+
+OpenGraphica.emit('app.runModule', {
+    action: {
+        type: 'function',
+        target: 'file/open.openFromFileList',
+    },
+    props: {
+        files: myFiles,
+        dialogOptions: {
+            insert: true, // Inserts as a new layer if true, completely replaces all layers if false.
+        },
+    },
+    onSuccess: () => console.log('File successfully loaded!'),
+    onError: (error) => console.log('Error loading file...', error),
+});
+```
+
+This example uses the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) which abides by [CORS restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). It is possible to bypass CORS for display-purposes only, by [drawing an image to a canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image) then converting it to a File blob. This is not recommended, as it will restrict the OpenGraphica editor from being able to save/export an image. If you wish to bypass CORS restrictions, it would be best to write server-side code which can fetch images from other websites, then pass the images to the editor through your own domain.
