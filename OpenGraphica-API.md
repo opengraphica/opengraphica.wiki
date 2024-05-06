@@ -77,3 +77,16 @@ OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', valu
 [Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
 
 You typically would want to change preferences before you call `OpenGraphica.mount()`, to ensure they take effect immediately on app load.
+
+## Implementing your own save function
+
+If you want to have a "Save" button which calls one of your own APIs to upload the image to your server, for example, a user preference exists for this:
+
+```js
+OpenGraphica.emit('store.setPreference', {
+    key: 'vendorCustomSaveCallback',
+    value: () => alert('Hello from save button!'),
+});
+```
+
+You can combine this with the image export API to extract the image from the editor.
