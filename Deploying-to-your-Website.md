@@ -74,4 +74,4 @@ This is the template for the index.html file that is generated inside of the "ww
 
 ## OpenGraphica API
 
-Please visit the [OpenGraphica API](opengraphica-api) page to see examples of how to programmatically load images, export images, etc. without having to modify the source code of the OpenGraphica image editor.
+Please visit the [OpenGraphica API](OpenGraphica-API) page to see examples of how to programmatically load images, export images, etc. without having to modify the source code of the OpenGraphica image editor.
