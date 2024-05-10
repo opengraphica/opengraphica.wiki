@@ -1,3 +1,5 @@
+These are the default keyboard shortcuts. It is planned to be able to customize these, but not currently implemented.
+
 ## File Management
 
 | Shortcut | Description |
