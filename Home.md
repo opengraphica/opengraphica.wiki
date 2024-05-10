@@ -4,6 +4,7 @@ Welcome to the OpenGraphica wiki!
 
 - [Deploying to your Website](Deploying-to-your-Website) - How to run your own instance of OpenGraphica on your website.
 - [OpenGraphica API](OpenGraphica-API) - Learn how to load images into the editor, export images from the editor, etc. from your code.
+- [Default Keyboard Shortcuts](Default-Keyboard-Shortcuts) - Learn keyboard shortcuts for common tasks.
 
 ## Contributor Topics
 
