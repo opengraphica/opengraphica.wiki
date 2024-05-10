@@ -1,0 +1,29 @@
+## File Management
+
+| Shortcut | Description |
+|----------|-------------|
+| **Ctrl + o** | Open a file. |
+| **Ctrl + e** | Export as image. |
+| **Ctrl + Alt + s** | Quick save (in editor) - this can fail due to storage limitations. |
+| **Ctrl + Alt + o** | Quick load (from editor). |
+
+## Image Manipulation
+
+| Shortcut | Description |
+|----------|-------------|
+| **Ctrl + c** | Copy currently selected layer(s). |
+| **Ctrl + x** | Cut currently selected layer(s). |
+| **Ctrl + v** | Paste whatever is on the clipboard to a new layer. |
+
+## Edit History
+
+| Shortcut | Description |
+|----------|-------------|
+| **Ctrl + z** | Undo last change. |
+| **Ctrl + Shift + z** or **Ctrl + Y** | Redo last undone change. |
+
+## Selection Manipulation
+
+| Shortcut | Description |
+|----------|-------------|
+| **Ctrl + A** | Select the entire layer, if only a part of the layer is selected with the selection tool. |
