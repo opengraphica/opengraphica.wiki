@@ -29,3 +29,4 @@ These are the default keyboard shortcuts. It is planned to be able to customize 
 | Shortcut | Description |
 |----------|-------------|
 | **Ctrl + A** | Select the entire layer, if only a part of the layer is selected with the selection tool. |
+| **Delete** | Deletes the area of the layer selected with the selection tool (makes it transparent). |
