@@ -6,8 +6,8 @@ A. In brief, it is a legal document that details the license agreement between a
 
 **Q. Why does OpenGraphica have a Contributor License Agreement?**
 
-A. This is to ensure the integrity of the source code. Without an agreement to to use the project's MIT license, a contributor retains exclusive copyright to their code contribution and has a legal case to be able to pull their contributions out from the project at a later date for any reason, which ruins the fun for everyone else trying to use this software. I've seen this drama happen for some other open source projects, and will not allow it to happen here.
+A. This is to ensure the integrity of the source code, so that it can safely retain its MIT license. When a contributor does not explicitly agree to license their contributions for use in this project, depending on the jurisdiction, there is a legal case that can be made that the contributor retains exclusive copyright to their code contribution, and can pull it out from the project at a later date for any reason. This ruins the fun for everyone else trying to use this software. I've seen this drama happen for some other open source projects, and will not allow it to happen here.
 
-**Q. Will I have to do this on every submission?**
+**Q. Will I have to agree to the terms on every PR submission?**
 
 A. No, it should only kick in on your first submission and when the CLA changes.
