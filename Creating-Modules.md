@@ -41,7 +41,7 @@ In "exampleFunctionModule", the "target" is a combination of filesystem path to 
 
 **UI Module**
 
-In "exampleUiModule", the "target" is the name of a Vue component inside of the [src/ui](https://github.com/opengraphica/opengraphica/tree/master/src/ui) folder, except "module-" is automatically prepended to this name and the ".vue" extension is excluded in the configuration. Thus, when "example" is specified as the target, it looks for a file called "module-example.vue". When this module runs, that Vue component will be opened inside of a modal dialog.
+In "exampleUiModule", the "target" is the name of a Vue component inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/master/src/ui/module) folder, except "module-" is automatically prepended to this name and the ".vue" extension is excluded in the configuration. Thus, when "example" is specified as the target, it looks for a file called "module-example.vue". When this module runs, that Vue component will be opened inside of a modal dialog.
 
 ## Running Modules
 
@@ -77,7 +77,7 @@ export async function doExampleWork(): Promise<void> {
 
 ## Creating UI Modules
 
-Inside of the [src/ui](https://github.com/opengraphica/opengraphica/tree/master/src/ui) folder, create a file called `module-[NAME-OF-TARGET].vue`. In our `module-groups.json` example above, this file name would be `module-example.vue`.
+Inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/master/src/ui/module) folder, create a file called `module-[NAME-OF-TARGET].vue`. In our `module-groups.json` example above, this file name would be `module-example.vue`.
 
 Example `module-example.vue` file:
 
@@ -120,13 +120,13 @@ export default defineComponent({
 
 This is a Vue 3 component that uses the Composition API. [See the Vue 3 documentation on how to write Vue components](https://v3.vuejs.org/guide/composition-api-introduction.html).
 
-The UI module example above is farily barebones. It will open inside of a modal dialog, when the component is created it first updates the title of the modal by emitting the 'update:title' event. When the "Done" button in the template is pressed, it emits the 'close' event which tells the modal to close.
+The UI module example above is fairly barebones. It will open inside of a modal dialog, when the component is created it first updates the title of the modal by emitting the 'update:title' event. When the "Done" button in the template is pressed, it emits the 'close' event which tells the modal to close.
 
 **There's one more step.**
 
-After you create the UI, it needs to be imported by [src/ui/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module.vue) in order for the application to recognize it in the build.
+After you create the UI, it needs to be imported by [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module/module.vue) in order for the application to recognize it in the build.
 
-In the components section of [src/ui/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module.vue), add the import for `module-example.vue`. It will look something like this:
+In the components section of [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module/module.vue), add the import for `module-example.vue`. It will look something like this:
 
 ```
     // ...
@@ -134,7 +134,7 @@ In the components section of [src/ui/module.vue](https://github.com/opengraphica
     components: {
         // ... other components will be listed here ...
         
-        'example': defineAsyncComponent(() => import(/* webpackChunkName: 'module-ui-example' */ `./module-example.vue`))
+        'example': defineAsyncComponent(() => import(/* webpackChunkName: 'module-ui-example' */ `@/ui/module/module-example.vue`))
     }
 
     // ...
