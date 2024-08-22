@@ -15,4 +15,5 @@ All all contributors must agree to the Contributor License agreement before PRs 
 
 ## Technical Documentation
 
+- [Editor Viewport Rendering](Editor-Viewport-Rendering) - How the image canvas viewport is set up to render a preview of the working file.
 - [Selection Tool](Selection-Tool) - Key details on how the selection tool is coded.
