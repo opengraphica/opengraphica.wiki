@@ -104,13 +104,13 @@ Example snippet of `tool-groups.json` configuration with an overlay:
 }
 ```
 
-With this configuration, the application looks for a Vue component with the name 'example-tool' which should be stored at `src/canvas/overlays/example-tool.vue`. That Vue component is placed on top of the canvas when the tool is active. It automatically rotates and scales with the canvas viewport.
+With this configuration, the application looks for a Vue component with the name 'example-tool' which should be stored at `src/ui/overlay/overlay-example-tool.vue`. That Vue component is placed on top of the canvas when the tool is active. It automatically rotates and scales with the canvas viewport.
 
-You must also modify `src/ui/app-canvas-overlays.vue` to add the overlay to the components list. Such as:
+You must also modify `src/ui/overlay/overlay.vue` to add the overlay to the components list. Such as:
 
 ```
 components: {
-    'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'canvas-overlay-example-tool' */ `../canvas/overlays/example-tool.vue`))
+    'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'canvas-overlay-example-tool' */ `@/ui/overlay/overlay-example-tool.vue`))
 },
 ```
 
@@ -139,11 +139,11 @@ Example snippet of `tool-groups.json` configuration with a toolbar:
 
 * **exclusive** - If this is true, only this toolbar will display while the tool is active, hiding all other UI. This is useful for tools such as Crop & Resize where it makes sense to focus only on the tool while it is active, with "Done" & "Cancel" buttons when the user is finished using the tool.
 * **position** - "top" or "bottom", placement of the toolbar on screen.
-* **target** - Partial name of the toolbar vue file in the `src/ui` folder that will be used as the toolbar's UI. "toolbar-" is automatically prefixed to the file name. In this example, the file `src/ui/toolbar-example-tool.vue` will be loaded.
+* **target** - Partial name of the toolbar vue file in the `src/ui/toolbar` folder that will be used as the toolbar's UI. "toolbar-" is automatically prefixed to the file name. In this example, the file `src/ui/toolbar/toolbar-example-tool.vue` will be loaded.
 
 **There's one more step.**
 
-After modifying the configuration, you must take an additional step in modifying the file `src/ui/toolbar.vue` to add the toolbar to the list of required components.
+After modifying the configuration, you must take an additional step in modifying the file `src/ui/toolbar/toolbar.vue` to add the toolbar to the list of required components.
 
 ```
     // ...
@@ -151,7 +151,7 @@ After modifying the configuration, you must take an additional step in modifying
     components: {
         // ... other components will be listed here ...
         
-        'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'toolbar-example-tool' */ `./toolbar-example-tool.vue`))
+        'example-tool': defineAsyncComponent(() => import(/* webpackChunkName: 'toolbar-example-tool' */ `@/ui/toolbar/toolbar-example-tool.vue`))
     }
 
     // ...
