@@ -15,5 +15,9 @@ All all contributors must agree to the Contributor License agreement before PRs 
 
 ## Technical Documentation
 
+### Rendering
 - [Editor Viewport Rendering](Editor-Viewport-Rendering) - How the image canvas viewport is set up to render a preview of the working file.
+- [Drawables](Drawables) - Describes the workflow of how drawing operations are passed to an offscreen canvas.
+
+### Tools
 - [Selection Tool](Selection-Tool) - Key details on how the selection tool is coded.
