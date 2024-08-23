@@ -1,4 +1,4 @@
-[Three.js](https://threejs.org/) is used as the primary renderer due to its flexibility and performance. There is a backup canvas 2D renderer which is used in scenarios like picking layers based on their position and alpha channel and generating layer thumbnails, but it is not intended to be used for the general image preview due to its color rendering limitations.
+[Three.js](https://threejs.org/) is used as the primary renderer due to its flexibility and performance. There is a backup canvas 2D renderer which is used in scenarios like picking layers based on their pixel colors and generating layer thumbnails, but it is not intended to be used for the general image preview due to its color rendering limitations.
 
 ## 3D Scene Projection
 
