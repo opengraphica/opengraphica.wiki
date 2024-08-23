@@ -34,7 +34,7 @@ drawableCanvas.draw({
                 color: '#000000',
                 points: [{ x: 20, y: 30, size: 5 }],
             },
-        }
+        },
     ],
 });
 
@@ -70,7 +70,7 @@ drawableCanvas.draw({
                 color: '#000000',
                 points: [{ x: 20, y: 30, size: 5 }],
             },
-        }
+        },
     ],
 });
 
