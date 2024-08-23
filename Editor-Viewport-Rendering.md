@@ -4,7 +4,7 @@
 
 Three.js is set up so that the Orthographic 3D camera's X and Y projection matches with the 2D coordinate system OpenGraphica presents to the end user. E.g. -X is left, +X is right, -Y is up, +Y is down. The camera always sits at Z position +1 and projects in the negative Z direction.
 
-The image canvas is positioned so that (0,0,0) is its top-left corner and its bottom right sits at (+X,+Y,0). The working file layers sit at Z position 0, and use the "order" property to control layer display order. 
+The image canvas is positioned so that (0,0,0) is its top-left corner and its bottom right sits at (+X,+Y,0). The working file layers sit at Z position 0, and use the "order" property to control layer draw order. 
 
 In this diagram,
 
