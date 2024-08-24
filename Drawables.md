@@ -2,7 +2,7 @@ Drawables are a pattern used to automatically offload drawing work from the main
 
 Drawables are created by using the [src/canvas/renderers/drawable/canvas.ts](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/renderers/drawable/canvas.ts) class. This class will automatically initialize the [drawable-canvas worker](https://github.com/opengraphica/opengraphica/blob/master/src/workers/drawable-canvas.interface.ts) as needed. And each drawing operation is contained as a separate file in the [src/canvas/drawables](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/drawables) folder, which can be called either from the main thread of within a web worker.
 
-## DrawableCanvas Usage
+## Asynchronous DrawableCanvas Usage
 
 [DrawableCanvas](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/renderers/drawable/canvas.ts) has APIs designed with asynchronous operation in mind, since it must interact with a separate thread. Typical usage looks like:
 
@@ -41,6 +41,8 @@ drawableCanvas.draw({
 // Dispose the canvas when you are done, to free up resources (mainly for WebGL implementation)
 drawableCanvas.dispose();
 ```
+
+## Synchronous DrawableCanvas Usage
 
 If synchronous operation is needed (only available on the main thread), the API differs slightly.
 
