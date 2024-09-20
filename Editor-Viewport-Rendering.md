@@ -16,3 +16,11 @@ In this diagram,
 The white plane represents the dimensions of image the user has opened (current image canvas dimensions).
 
 ![threejs camera diagram](https://github.com/opengraphica/opengraphica/blob/master/docs/images/threejs-editor-camera-projection.png?raw=true)
+
+## Render Buffers and Passes
+
+Layers are rendered in the order the user has organized them in the editor. When layer textures are sent to the GPU, they are converted from perceptual sRGB color space to linear sRGB color space. At the very end of the compositing, the final image is converted back to perceptual sRGB.
+
+The Three.js renderer is set up to draw to two texture buffers (render targets), which it switches between whenever the screen colors need to be read by a shader. Layers with "normal" blending mode are composited on top of each other in a single draw pass, however, whenever a different blending mode is used it usually requires knowing the color values of the pixels it is drawing on top of. So in this case, the drawing buffer swaps, and the layer with the custom blending mode is passed the texture from the inactive buffer. 
+
+![render pass diagram](https://github.com/opengraphica/opengraphica/blob/master/docs/images/threejs-renderer-buffers-and-passes.png?raw=true)
