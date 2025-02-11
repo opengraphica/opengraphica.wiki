@@ -112,7 +112,11 @@ Otherwise, if `constant` is omitted or false, the param will be passed as a unif
 
 `uniform float pRotate;`
 
-Specific data types are supported for the shader params. Here is an example of fields with every config type:
+Specific data types are supported for the shader params. Here is an example of how all of the different param types are displayed in the effect editing dialog:
+
+![threejs camera diagram](https://github.com/opengraphica/opengraphica/blob/master/docs/images/create-effect-edit-params-dialog-example.png?raw=true)
+
+This is the edit config which results in the dialog above:
 
 ```ts
 public getEditConfig() {
