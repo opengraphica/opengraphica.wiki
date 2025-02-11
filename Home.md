@@ -10,6 +10,7 @@ Welcome to the OpenGraphica wiki!
 
 All all contributors must agree to the Contributor License agreement before PRs will be accepted in this repository. See the [Contributor License Agreement Q&A](Contributor-License-Agreement-Q&A).
 
+- [Creating Effects](Creating-Effects) - Effects are GLSL shaders that can change how a layer looks in a wide variety of ways.
 - [Creating Modules](Creating-Modules) - Modules are functions or small UI dialogs that are meant to execute once then disappear.
 - [Creating Tools](Creating-Tools) - Tools are used to manipulate the image canvas with positional mouse/touch/pen input.
 
