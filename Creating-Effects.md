@@ -108,7 +108,7 @@ The `example-effect123.ts` file exports a class that contains configuration for 
 
 If a config field has `constant: true`, it will be passed to the shader as a `#DEFINE` statement. If your constant param is named "param1", in the shader you can reference it as "cParam1".
 
-Otherwise, if `constant` is ommitted or false, the param will be passed as a uniform to the shader. If your param is named "param1", it will be passed as "pParam1" in the shader. You must also write the line to define the uniform in this case, like:
+Otherwise, if `constant` is omitted or false, the param will be passed as a uniform to the shader. If your param is named "param1", it will be passed as "pParam1" in the shader. You must also write the line to define the uniform in this case, like:
 
 `uniform float pRotate;`
 
