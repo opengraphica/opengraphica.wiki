@@ -110,7 +110,7 @@ If a config field has `constant: true`, it will be passed to the shader as a `#D
 
 Otherwise, if `constant` is omitted or false, the param will be passed as a uniform to the shader. If your param is named "param1", it will be passed as "pParam1" in the shader. You must also write the line to define the uniform in this case, like:
 
-`uniform float pRotate;`
+`uniform float pParam1;`
 
 Specific data types are supported for the shader params. Here is an example of how all of the different param types are displayed in the effect editing dialog:
 
