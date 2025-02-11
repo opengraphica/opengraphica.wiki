@@ -136,12 +136,6 @@ public getEditConfig() {
                 { key: 'option3', value: 2 },
             ],
         },
-        float: {
-            type: 'float',
-            default: 0,
-            min: 0,
-            max: 100,
-        },
         percentage: {
             type: 'percentage',
             default: 0,
@@ -199,7 +193,6 @@ In the `en.json` file you must define the names of each param like so:
                     "option2": "Option 2",
                     "option3": "Option 3"
                 },
-                "float": "Float",
                 "percentage": "Percentage",
                 "percentageRange": "Percentage Range",
                 "gradient": "Gradient",
