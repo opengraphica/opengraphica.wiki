@@ -2,7 +2,7 @@ Effects are [GLSL shaders](https://www.khronos.org/opengl/wiki/Core_Language_(GL
 
 ## Configuration
 
-The list of all modules is configured in [src/config/layer-filters.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layer-filters.json). Every effect must have an associated group categorized with it. You should add your new effect here with a camelCase name.
+The list of all modules is configured in [src/config/layer-filters.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layer-filters.json). Every effect must have an associated group that it is categorized into. You should add your new effect here with a camelCase name.
 
 ```json
 {
