@@ -21,4 +21,5 @@ All all contributors must agree to the Contributor License agreement before PRs 
 - [Drawables](Drawables) - Describes the workflow of how drawing operations are passed to an offscreen canvas.
 
 ### Tools
+- [Draw Brush Tool](Draw-Brush-Tool) - Implementation details on the drawing brush.
 - [Selection Tool](Selection-Tool) - Key details on how the selection tool is coded.
