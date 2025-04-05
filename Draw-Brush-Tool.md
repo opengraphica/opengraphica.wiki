@@ -1,6 +1,6 @@
 We've been through several iterations on how to get an actual well-performing raster drawing brush running in the web browser. This documents the implementation details.
 
-## Rendering
+## Brush Properties
 
 The brush stroke has a **shape**, which is in image (such as a circle or a square) that is drawn multiple times along a path to create a brush stroke. The shape is drawn in "stamps", one at a time, along the path.
 
@@ -59,3 +59,55 @@ A value of 0 instantaneously uses the underlying image color, and higher values 
 ### Alpha Blending Factor
 
 This is a value from 0 to 1 of how much the alpha of the underlying image impacts the alpha of the brush stroke. A value of 0 is no effect, and a value of 1 is full effect. 
+
+### Blending Mode
+
+A brush stroke can use any of the layer blending modes when it is applied to an image (Screen, Dodge, Multiply, etc).
+
+## Rendering Pipeline
+
+There are many ways to generate image data in Javascript, and most of them are very slow, or create lag spikes. The general concerns are:
+
+- Manipulating per-pixel data on the CPU is extremely slow, but generating an image on the GPU and pulling it back to the CPU also takes an unreasonably long time (half a second or more)
+- The Javascript garbage collector is the single largest contributor to lag spikes, which greatly impacts drawing. So object creation should be as limited as possible, and references held or reused as much as possible.
+
+The overall strategy for rendering the draw brush is to make use of [geometry instancing](https://threejs.org/docs/#api/en/objects/InstancedMesh) in order to render the brush shapes while the user is drawing. And, delay applying changes to the image data of a layer until absolutely necessary. Examples of situations that would require converting the instanced geometry to raster image data include:
+
+- History Undo/Redo
+- Swapping tools
+- Copying the layer
+- Changing certain tool settings, like blending mode
+
+Since the user can draw lines in quick succession, and each line creates a history event, we can't pause to pull image data from the GPU to the CPU at the end of each history event (it's slow!). We must manage the GPU geometry instancing as part of the history state.
+
+### Rendering Lifecycle
+
+**1. The draw brush tool is selected**
+
+Generate buffers necessary to pass geometry data to the GPU. Create reasonably large and many buffers so it is unlikely that more buffers will need to be created while drawing.
+
+**2. User places pen on canvas**
+
+Create a placeholder history action.
+
+Prepare draft objects on the currently selected layers that are ready to receive GPU buffer data.
+
+Choose from a list of unused, pre-existing buffers, and fill the buffers with data for the 1st shape in the line & pass to the GPU.
+
+**3. User moves pen on canvas**
+
+Continue to fill buffers with shape data & pass to the GPU.
+
+If we run out of buffers, create more.
+
+**4. User lifts pen off the canvas**
+
+Finalize the history action and commit it to the history.
+
+**5. Identify when the user isn't drawing**
+
+When we can reasonably assume that the user isn't drawing or isn't about to start drawing (such as the user clicks a button on the toolbar), replenish list of buffers.
+
+**6. Generate image data as required**
+
+Before an action occurs that requires operating on the combined image pixel data, run an action that converts the draft buffers with geometry data to pixel image data.
