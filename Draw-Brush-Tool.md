@@ -98,6 +98,8 @@ Choose from a list of unused, pre-existing buffers, and fill the buffers with da
 
 Continue to fill buffers with shape data & pass to the GPU.
 
+Sample the image data along the drawing path at regular intervals to generate information for the color blending factor.
+
 If we run out of buffers, create more.
 
 **4. User lifts pen off the canvas**
