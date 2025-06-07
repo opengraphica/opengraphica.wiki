@@ -36,22 +36,11 @@ The "name" refers to a key in [src/i18n/en.json](https://github.com/opengraphica
 
 ## Creating the GLSL Shader and Class
 
-You will need to create a folder inside of [src/canvas/filters](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the folder should be `src/canvas/filters/example-effect123`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
+You will need to create a typescript file inside of [src/canvas/filters](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the file should be `src/canvas/filters/example-effect123.ts`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
 
-Create two files in this folder, `example-effect123.frag`:
-
-```frag
-vec4 processExampleEffect123(vec4 color) {
-    return color;
-}
-```
-
-And `example-effect123.ts`:
+The purpose of this file is to define the editing parameters of the effect. Here is boilerplate code for `example-effect123.ts`:
 
 ```ts
-import fragmentShader from './example-effect123.frag';
-import { transfer8BitImageDataToSrgb, transferSrgbTo8BitImageData } from '../color-space';
-
 import type { CanvasFilter, CanvasFilterEditConfig } from '@/types';
 
 interface ExampleEffect123CanvasFilterParams {
@@ -81,28 +70,21 @@ export default class BrightnessCanvasFilter implements CanvasFilter<ExampleEffec
             },
         } as CanvasFilterEditConfig;
     }
-
-    public getFragmentShader() {
-        return fragmentShader;
-    }
-
-    public getVertexShader() {
-        return undefined;
-    }
-
-    public fragment(sourceImageData: Uint8ClampedArray, targetImageData: Uint8ClampedArray, dataPosition: number) {
-        let rgba = transfer8BitImageDataToSrgb(sourceImageData, dataPosition);
-
-        // Do stuff to rgba
-
-        return transferSrgbTo8BitImageData(rgba, targetImageData, dataPosition);
-    }
 }
 ```
 
-The `example-effect123.frag` file is a fragment shader which will process the effect in realtime.
+Inside the [src/renderers/webgl2/backend/filters](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/webgl2/backend/filters) folder, create a fragment shader file with the same name, e.g. `example-effect123.frag`. This fragment shader will process the effect in realtime on the GPU.
 
-The `example-effect123.ts` file exports a class that contains configuration for the parameters that show in the editing dialog (getEditConfig), retrieves the code for the fragment (getFragmentShader) or vertex (getVertexShader) shaders, and also contains a CPU implementation of the effect (fragment) for processing in a background thread.
+This is a basic fragment shader that defines the parameters in the `example-effect123.ts` file above as uniforms, and uses them to modify the red and green channel of the image.
+
+```glsl
+float pParam1;
+float pParam2;
+
+vec4 processExampleEffect123(vec4 color) {
+    return vec4(color.r * param1, color.g * param2, color.b, color.a);
+}
+```
 
 ### Shader Params
 
