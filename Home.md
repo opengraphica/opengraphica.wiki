@@ -22,4 +22,5 @@ All all contributors must agree to the Contributor License agreement before PRs 
 
 ### Tools
 - [Draw Brush Tool](Draw-Brush-Tool) - Implementation details on the drawing brush.
+- [Erase Brush Tool](Erase-Brush-Tool) - Implementation details on the erasing brush.
 - [Selection Tool](Selection-Tool) - Key details on how the selection tool is coded.
