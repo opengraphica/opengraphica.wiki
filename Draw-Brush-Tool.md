@@ -46,21 +46,21 @@ The brush shape can rotate with each "stamp" along the path, usually used when t
 
 ![brush angle diagram](https://github.com/opengraphica/opengraphica/blob/master/docs/images/draw-brush-tool-angle.png?raw=true)
 
-### Color Blending Factor
+### Color Blending Strength
 
-This is a value from 0 to 1 of proportionally how much of the color on the existing layer the user is drawing on will be blended with the current brush color. This can be equated to the "wetness" of paint.
+This is a value from 0 to 1 of proportionally how much of the color on the existing layer the user is drawing on will be blended with the current brush color. This simulates a paint brush changing color as it picks up wet paint already on the canvas.
 
 ### Color Blending Persistence
 
-This delays how long it takes for the **color blending factor** value to take full effect. It can be thought of as how stubborn the paint medium is to resist blending.
+This delays how long it takes for the **color blending strength** value to take full effect. It can be thought of as how stubborn the paint medium is to resist blending.
 
-A value of 0 instantaneously uses the underlying image color, and higher values are distances proportional to the brush's size. For example, a persistence value of 1 for a brush with 16 pixel width will use and average of all the colors on the underlying image encountered within 16 pixels for the blending factor.
+A value of 0 (nearly) instantaneously uses the underlying image color, and a value of 1 takes a very long time to transition colors. The value range was tuned based on usefulness. Lower spacing values will impact the transition speed.
 
-### Alpha Blending Factor
+### Concentration (FUTURE WORK)
 
-This is a value from 0 to 1 of how much the alpha of the underlying image impacts the alpha of the brush stroke. A value of 0 is no effect, and a value of 1 is full effect. 
+This is a value from 0 to 1 of how much the alpha of the underlying image impacts the alpha of the brush stroke. At a value of 0, the underlying canvas alpha is fully blended with the brush stroke, and a value of 1 the brush uses normal overlay transparency.
 
-### Blending Mode
+### Blending Mode (FUTURE WORK)
 
 A brush stroke can use any of the layer blending modes when it is applied to an image (Screen, Dodge, Multiply, etc).
 
@@ -71,45 +71,13 @@ There are many ways to generate image data in Javascript, and most of them are v
 - Manipulating per-pixel data on the CPU is extremely slow, but generating an image on the GPU and pulling it back to the CPU also takes an unreasonably long time (half a second or more)
 - The Javascript garbage collector is the single largest contributor to lag spikes, which greatly impacts drawing. So object creation should be as limited as possible, and references held or reused as much as possible.
 
-The overall strategy for rendering the draw brush is to make use of [geometry instancing](https://threejs.org/docs/#api/en/objects/InstancedMesh) in order to render the brush shapes while the user is drawing. And, delay applying changes to the image data of a layer until absolutely necessary. Examples of situations that would require converting the instanced geometry to raster image data include:
+The overall strategy for rendering the draw brush is to make modifications to the layer's texture fully in the GPU, bouncing between render targets. These texture updates are transferred from the GPU to CPU for the undo history at the end of a brush stroke. This process still has some main thread jank especially at higher resolutions, and needs more work.
 
-- History Undo/Redo
-- Swapping tools
-- Copying the layer
-- Changing certain tool settings, like blending mode
+On the GPU, a brush stroke is composited into tiles, so we don't have to waste time updating the whole layer image every frame. The process of compositing a single tile is as follows:
 
-Since the user can draw lines in quick succession, and each line creates a history event, we can't pause to pull image data from the GPU to the CPU at the end of each history event (it's slow!). We must manage the GPU geometry instancing as part of the history state.
+1. If a tile has not been rendered yet in the current brush stroke, save the current texture at that tile to a render target (destinationTextureRenderTarget).
+2. Read the average color in an arc in the direction of the brush stroke, and save it to a 1px by 1px render target (brushColorRenderTarget1 or brushColorRenderTarget2). This is blended with the selected brush color based on brush settings, and that render target is passed as a texture to the brush stroke shader to determine brush color.
+3. Draw the current brush stamp to one or more tiled render targets (brushBlendRenderTarget) then copy the output to one or more tiled render targets which store the entire brush stroke on a transparent background (brushRenderTarget). This step is necessary to have global alpha compositing for the entire stroke.
+4. Right before drawing an image to the screen, take each brushRenderTarget tile and composite it on top of the corresponding destinationTextureRenderTarget tile, to a new render target (outputRenderTarget). Copy the texture from outputRenderTarget to the current layer's texture, for display.
 
-### Rendering Lifecycle
-
-**1. The draw brush tool is selected**
-
-Generate buffers necessary to pass geometry data to the GPU. Create reasonably large and many buffers so it is unlikely that more buffers will need to be created while drawing.
-
-**2. User places pen on canvas**
-
-Create a placeholder history action.
-
-Prepare draft objects on the currently selected layers that are ready to receive GPU buffer data.
-
-Choose from a list of unused, pre-existing buffers, and fill the buffers with data for the 1st shape in the line & pass to the GPU.
-
-**3. User moves pen on canvas**
-
-Continue to fill buffers with shape data & pass to the GPU.
-
-Sample the image data along the drawing path at regular intervals to generate information for the color blending factor.
-
-If we run out of buffers, create more.
-
-**4. User lifts pen off the canvas**
-
-Finalize the history action and commit it to the history.
-
-**5. Identify when the user isn't drawing**
-
-When we can reasonably assume that the user isn't drawing or isn't about to start drawing (such as the user clicks a button on the toolbar), replenish list of buffers.
-
-**6. Generate image data as required**
-
-Before an action occurs that requires operating on the combined image pixel data, run an action that converts the draft buffers with geometry data to pixel image data.
+This is a lot of steps, but unfortunately all are necessary to support the brush's feature set. Ultimately, we actively modify the texture we're working on while drawing the brush stroke, and store the previous texture in many tiled render targets so the CPU can copy those tile textures back to the GPU if the user wants to undo the change.
