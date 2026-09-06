@@ -30,3 +30,13 @@ These are the default keyboard shortcuts. It is planned to be able to customize 
 |----------|-------------|
 | **Ctrl + A** | Select the entire layer, if only a part of the layer is selected with the selection tool. |
 | **Delete** | Deletes the area of the layer selected with the selection tool (makes it transparent). |
+
+## Text Layers
+
+| Shortcut | Description |
+| **Ctrl + A** | Select all text. |
+| **Ctrl + B** | Toggle bold style in current selection. |
+| **Ctrl + C** | Copy current selection to clipboard. |
+| **Ctrl + I** | Toggle italic/oblique style in current selection. |
+| **Ctrl + U** | Toggle underline style in current selection. |
+| **Ctrl + X** | Cut text in current selection. |
