@@ -34,9 +34,12 @@ These are the default keyboard shortcuts. It is planned to be able to customize 
 ## Text Layers
 
 | Shortcut | Description |
+|----------|-------------|
 | **Ctrl + A** | Select all text. |
 | **Ctrl + B** | Toggle bold style in current selection. |
 | **Ctrl + C** | Copy current selection to clipboard. |
 | **Ctrl + I** | Toggle italic/oblique style in current selection. |
 | **Ctrl + U** | Toggle underline style in current selection. |
+| **Ctrl + V** | Paste text in current selection. |
 | **Ctrl + X** | Cut text in current selection. |
+| **Ctrl + Left or Right Arrow** | Jump to previous/next word. |
