@@ -13,6 +13,7 @@ All all contributors must agree to the Contributor License agreement before PRs 
 - [Creating Effects](Creating-Effects) - Effects are GLSL shaders that can change how a layer looks in a wide variety of ways.
 - [Creating Modules](Creating-Modules) - Modules are functions or small UI dialogs that are meant to execute once then disappear.
 - [Creating Tools](Creating-Tools) - Tools are used to manipulate the image canvas with positional mouse/touch/pen input.
+- [Undo/Redo History](Undo-Redo-History) - How to make changes to the image that can be reversed.
 
 ## Technical Documentation
 
