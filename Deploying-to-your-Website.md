@@ -63,6 +63,6 @@ There is a "index.ejs" file inside of the "opengraphica" folder which looks some
 
 This is the template for the index.html file that is generated inside of the "www" build folder, which you can modify as needed. For example, you can probably already see here that the CSS themes that control how the application looks are declared here, and you can swap them out for your own.
 
-## OpenGraphica API
+## JavaScript API
 
-Please visit the [OpenGraphica API](OpenGraphica-API) page to see examples of how to programmatically load images, export images, etc. without having to modify the source code of the OpenGraphica image editor.
+Please visit the [JavaScript API](JavaScript-API) page to see examples of how to programmatically load images, export images, etc. without having to modify the source code of the OpenGraphica image editor.
