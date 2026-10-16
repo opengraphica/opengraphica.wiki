@@ -2,7 +2,7 @@ Additional information may be passed to opengraphica.com in the URL, for configu
 
 ## Specify the Default Language
 
-OpenGraphica automatically sets the default language to what the web browser report's as the user's primary language. This language may be overwritten from the URL.
+OpenGraphica automatically sets the default language to what the web browser reports as the user's primary language. This language may be overwritten from the URL.
 
 ```
 https://opengraphica.com/?lang=en
