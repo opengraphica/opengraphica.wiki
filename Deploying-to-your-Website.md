@@ -3,8 +3,9 @@ If you want to host your own instance of OpenGraphica, it is fairly easy. This p
 ## Building OpenGraphica
 
 Prerequesites:
+- Download the [latest version of GIT](https://git-scm.com/downloads) for your operating system and install it, if you do not already have GIT installed.
 - Download the [latest LTS version of Node.js](https://nodejs.org/en/download) for your operating system and install it, if you do not already have Node.js installed.
-- Download the [latest version of GIT](https://git-scm.com/downloads) for your operating system and install it, if you do not already have it installed.
+- Download the [latest version of Rust development tools](https://rust-lang.org/learn/get-started/) for your operating system and install it, if you do not already have Rust installed.
 
 Build steps:
 
@@ -19,6 +20,7 @@ Now, inside the "opengraphica" folder that you cloned, you can run these followi
 
 ```
 npm install
+npm run build:wasm
 npm run build:website
 ```
 
