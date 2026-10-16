@@ -18,6 +18,8 @@ You may load images from other websites by specifying the image URL. For example
 https://opengraphica.com/?image=https://opengraphica.com/images/logo-full-dark.svg
 ```
 
+The website that hosts the image you want to load must implement [CORS headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), or this will fail.
+
 ## Save the Image to Your Server
 
 As described in the [JavaScript API](JavaScript-API), you may implement your own save function. A pre-defined version of this can be configured by passing the `saveTo` query param in the URL. This URL that you configure will receive a POST request with the image binary in the POST body whenever the user clicks the "save" button.
@@ -27,3 +29,5 @@ Assuming your POSt API is hosted on a URL like `https://example.com/my-api/`, th
 ```
 https://opengraphica.com/?saveTo=https://example.com/my-api/
 ```
+
+Your API must implement [CORS headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), or this will fail.
