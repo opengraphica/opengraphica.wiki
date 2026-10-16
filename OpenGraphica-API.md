@@ -36,7 +36,7 @@ The best way to load images into the OpenGraphica editor is to pass File objects
 const imageBlob = await (await fetch('/path/to/some/image.png')).blob();
 
 const myFiles = [
-    new File([imageBlob], 'image.png', { type: 'image/png' }),
+    new File([imageBlob], 'image.png', { type: imageBlob.type }),
 ];
 
 OpenGraphica.emit('app.runModule', {
