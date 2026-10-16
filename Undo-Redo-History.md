@@ -134,8 +134,37 @@ async function doSomething() {
                     colorSpace: 'sRGB',
                 }),
             ],
-       ),
-   });
+        ),
+    });
 
 }
 ```
+
+New actions can also merge with the previous action retroactively, by using the `mergeWithHistory` property to specify the IDs of actions it will merge with. This is useful when you don't immediately know if you'll want to bundle additional actions into one history step or not.
+
+```ts
+import historyStore from '@/store/history';
+import { InsertLayerAction } from '@/actions/insert-layer;
+import { UpdateLayerAction } from '@/actions/update-layer;
+
+async function mergeActions() {
+
+    await historyStore.dispatch('runAction', {
+        action: new InsertLayerAction({
+            type: 'empty',
+            name: 'Empty Layer',
+        }),
+    });
+
+    await historyStore.dispatch('runAction', {
+        action: new UpdateLayerAction({
+            type: 'raster',
+            name: 'Raster Layer',
+        }),
+        mergeWithHistory: ['insertLayer'], // List of action IDs
+    });
+
+}
+```
+
+In this example above, the **UpdateLayerAction** will only merge with the previous action if it is the **InsertLayerAction** specifically. It won't merge with other action types. The user will only see the **InsertLayerAction** in the history. If they undo, both actions are undone.
