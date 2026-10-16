@@ -1,5 +1,7 @@
 This document describes OpenGraphica's public JavaScript API, which allows many aspects of the OpenGraphica editor to be changed while it is running. When OpenGraphica loads on a web page, it creates a global `window.OpenGraphica` object which can be used to access the API.
 
+To be clear, this API is only available when you are self-hosting OpenGraphica. You cannot load your own JavaScript on opengraphica.com.
+
 ## Modifying editor preferences
 
 Any part of the editor which is configurable as a user preference can be changed, for example, disabling the "welcome screen" that shows when the editor starts.
