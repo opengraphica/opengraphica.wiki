@@ -32,7 +32,7 @@ OpenGraphica.theme({
 
 ## Loading images into the editor
 
-The best way to load images into the OpenGraphica editor is to pass File objects.
+The best way to load images in the OpenGraphica editor is to pass File objects.
 
 ```js
 const imageBlob = await (await fetch('/path/to/some/image.png')).blob();
