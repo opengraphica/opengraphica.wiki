@@ -194,19 +194,15 @@ Finally, this shortcut group defined above needs to be added to the overall appl
 ```
 {
     "dndLayout": {
-        "header": [
-            {
-                "type": "menuBar",
-                "actionGroupLayout": {
-                    "start": [
-                        "exampleTool"
-                    ]
-                }
+        "menuBar": {
+            "layout": {
+                "tools": [
+                    "exampleTool",
+                ]
             }
-        ]
+        }
     }
 }
-
 ```
 
 I won't cover the specifics of this file here, but add the tool to one of the "start", "center", or "end" arrays. "exampleTool" in this case is the name of the shortcut defined in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json).
