@@ -24,7 +24,7 @@ When the user sees the list of history steps, each step is an action.
 **See the current list of actions:**  
 https://github.com/opengraphica/opengraphica/tree/master/src/actions
 
-Actions store the actual history data inside of them. But only the specific pieces of each store that they touch. Action's don't store a "snapshot" of the entire working file.
+Actions store the actual history data inside of them. But only the specific pieces of each store that they touch. Actions don't store a "snapshot" of the entire working file.
 
 ## History Store
 
