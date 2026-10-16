@@ -19,7 +19,7 @@ All all contributors must agree to the Contributor License agreement before PRs 
 
 ### Rendering
 - [Editor Viewport Rendering](Editor-Viewport-Rendering) - How the image canvas viewport is set up to render a preview of the working file.
-- [Drawables](Drawables) - Describes the workflow of how drawing operations are passed to an offscreen canvas.
+- [WebGL2 Renderer](WebGL2-Renderer) - Details on the WebGL2 rendering backend that draws the image the user is working on.
 
 ### Tools
 - [Draw Brush Tool](Draw-Brush-Tool) - Implementation details on the drawing brush.
