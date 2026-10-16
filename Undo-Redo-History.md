@@ -89,7 +89,7 @@ async function safeHistoryReserve() {
         // Run the action after the image successfully loads.
         await historyStore.dispatch('runAction', {
             action: new UpdateLayerAction({
-                id: firstLayer.id,
+                id: 0, // Replace with actual layer ID
                 data: {
                     sourceUuid: await createStoredImage(image),
                 },
