@@ -26,11 +26,11 @@ Example tool-groups.json
 
 In this example, "exampleGroup" and "exampleTool" are programmatic identifiers for the tool group and tool respectively, that will be used to select the tool.
 
-The "controller" property is the filename (without extension) of a typescript file in [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers) that handles user interaction with the image canvas when the tool is selected. In this example, since the controller is called "example-tool", it will look for the file `src/canvas/controllers/example-tool.ts`.
+The "controller" property is the filename (without extension) of a typescript file in [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/tools/controllers) that handles user interaction with the image canvas when the tool is selected. In this example, since the controller is called "example-tool", it will look for the file `src/tools/controllers/example-tool.ts`.
 
 ## Tool Canvas Controller
 
-Canvas controllers are used to manipulate the image layers based on user input. Canvas controllers are located at [src/canvas/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/canvas/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
+Canvas controllers are used to manipulate the image layers based on user input. Canvas controllers are located at [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/tools/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
 
 Example `example-tool.ts` file:
 
@@ -116,7 +116,7 @@ components: {
 
 Usually overlays are drawn with DOM elements as that is more performance efficient when compared to creating a second large canvas image. In general the Vue component that displays as the overlay can do anything you want, though.
 
-In order to communicate between the overlay and controller, it is useful to have a separate file under `src/canvas/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically update the overlay UI.
+In order to communicate between the overlay and controller, it is useful to have a separate file under `src/tools/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically update the overlay UI.
 
 ## Tool Settings Toolbar
 
@@ -157,7 +157,7 @@ After modifying the configuration, you must take an additional step in modifying
     // ...
 ```
 
-In order to communicate between the toolbar and controller, it is useful to have a separate file under `src/canvas/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically be shared with the toolbar.
+In order to communicate between the toolbar and controller, it is useful to have a separate file under `src/tools/store/` that exports some shared variables as [Vue refs](https://v3.vuejs.org/api/refs-api.html). This way variable manipulation inside of the controller will automatically be shared with the toolbar.
 
 ## Adding a UI Shortcut to Select the Tool
 
