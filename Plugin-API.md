@@ -2,7 +2,7 @@ OpenGraphica has a plugin system which should allow you to add pretty much any f
 
 ## Plugin Anatomy
 
-Plugins are JavaScript code and configuration packaged in a ZIP file. The simplest plugin could look like this:
+Plugins are JavaScript code and configuration packaged in a ZIP file. The simplest ZIP filesystem for a plugin could look like this:
 
 ```
 plugin.zip
