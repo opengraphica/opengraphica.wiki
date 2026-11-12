@@ -27,7 +27,7 @@ The `package.json` contains metadata about the plugin itself, such as the plugin
 
 The main entry file should export a function called `install`. OpenGraphica will call this function when the plugin is installed. Plugins are installed every time the OpenGraphica editor loads after initial install, not just the first time a user installs them in the UI.
 
-Example main.js:
+Example `main.js`:
 
 ```js
 export async function install(pluginApi) {
