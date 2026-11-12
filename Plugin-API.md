@@ -29,7 +29,7 @@ The main entry file should export a function called `install`. OpenGraphica will
 
 Example main.js:
 
-```
+```js
 export async function install(pluginApi) {
     // Do stuff with the pluginApi object.
 }
@@ -41,10 +41,43 @@ It would be difficult to write a plugin without being able to read the state of 
 
 For example, if you want to read the list of layers:
 
-```
+```js
 export async function install(pluginApi) {
     const { default: workingFileStore } = await pluginApi.import('@/store/working-file');
     console.log(workingFileStore.state.layers);
+}
+```
+
+Use the `@/` prefix the same as OpenGraphica's codebase uses it internally, to import files from the `src` folder.  
+Use the `#/` prefix to import files from your plugin.
+
+## Adding Internationalization (i18n) Text
+
+OpenGraphica uses the [vue-i18n](https://github.com/intlify/vue-i18n) library to display text in different languages. For your plugin, you'll need to provide your own i18n files containing all the strings you display to the user.
+
+Example plugin filesystem:
+
+```
+plugin.zip
+├── package.json
+├── main.js
+└── i18n
+    ├── en.json
+    └── jp.json
+```
+
+In your `main.js` file, import your i18n/*.json files and merge them with OpenGraphica's i18n definitions.
+
+```js
+export async function install(pluginApi) {
+    const [i18n, en, jp] = await Promise.all([
+        pluginApi.import('@/i18n'),
+        pluginApi.import('#/i18n/en.json'),
+        pluginApi.import('#/i18n/jp.json'),
+    ]);
+    const { mergeMessages } = await pluginApi.import('@/i18n');
+    mergeMessages('en', en);
+    mergeMessages('jp', jp);
 }
 ```
 
@@ -64,18 +97,142 @@ Example plugin filesystem:
 plugin.zip
 ├── package.json
 ├── main.js
+├── i18n
+|   └── en.json
 └── my-tool
     ├── controller.js
-    ├── toolbar.js
     ├── overlay.js
-    └── store.js
+    ├── store.js
+    └── toolbar.js
 ```
 
-In your main.js file:
+In each of your i18n language files, create some definitions for text that shows in the GUI:
 
+```json
+{
+    "menuBarToolGroup": {
+        "myGroup": {
+            "name": "My Group",
+            "tools": {
+                "myTool": {
+                    "title": "My Tool",
+                    "description": "Short description of what it does"
+                }
+            }
+        }
+    },
+    "toolbar": {
+        "myTool": {
+            "title": "My Tool"
+        }
+    }
+}
 ```
+
+In your `main.js` file:
+
+```js
 export async function install(pluginApi) {
-    const [controll]
-    console.log(workingFileStore.state.layers);
+    // Install my-tool
+    {
+        const [controller, overlay, store, toolbar] = Promise.all([
+            pluginApi.import('#/my-tool/controller.js'),
+            pluginApi.import('#/my-tool/overlay.js'),
+            pluginApi.import('#/my-tool/store.js'),
+            pluginApi.import('#/my-tool/toolbar.js'),
+        ]);
+
+        const myToolStore = await store.createStore(pluginApi);
+
+        // Create the tool so any piece of code can activate it.
+        pluginApi.createTool({
+            name: 'myTool',
+            group: 'myGroup', // New or existing tool group
+            controller: await controller.createController(pluginApi, myToolStore),
+            overlay: await overlay.createOverlay(pluginApi, myToolStore),
+            toolbar: await toolbar.createToolbar(pluginApi, myToolStore),
+        });
+
+        // Add an icon in the left menu bar to activate the tool
+        pluginApi.createMenuBarToolGroup({
+            icon: 'bi bi-pencil-fill', // Bootstrap icon class name
+            "action": {
+                "type": "toolGroup",
+                "target": "myGroup"
+            },
+            "controls": [
+                {
+                    "icon": "bi bi-pencil-fill", // Bootstrap icon class name
+                    "action": {
+                        "type": "tool",
+                        "target": "myTool"
+                    }
+                },
+            ]
+        });
+    }
+}
+```
+
+The `store.js` file is, by convention, a place to store shared state between your controller and the toolbar/overlay UI components. In OpenGraphica, tool state mostly contains reactive Vue refs. But it is up to you how you want to manage your shared state.
+
+```js
+export async function createStore(pluginApi) {
+    const { ref } = await pluginApi.import('vue');
+    return {
+        someState: ref('someValue'),
+    };
+}
+```
+
+The `controller.js` file should define the controller that listens to mouse/touch/pen input. See [the base controller](https://github.com/opengraphica/opengraphica/blob/master/src/tools/controllers/base.ts) for the types of input event callback functions that exist.
+
+```js
+export async function createController(pluginApi, store) {
+    const { BaseMovementController } = await pluginApi.import('@/tools/controllers/base-movement');
+    return class MyToolController extends BaseCanvasMovementController {
+        onEnter() {
+            super.onEnter();
+            // Runs when this tool is selected.
+        }
+        onLeave() {
+            super.onLeave();
+            // Runs when exiting this tool; another tool is selected.
+        },
+        onPointerMove(e) {
+            super.onPointerMove(e);
+            console.log(this.lastCursorX, this.lastCursorY);
+        }
+    }
+}
+```
+
+The `toolbar.js` file defines a Vue component that is mounted at the bottom of the screen when the tool is selected. It can have various UI controls for your tool.
+
+```js
+export async function createToolbar(pluginApi, store) {
+    const { defineComponent, ref } = await pluginApi.import('vue');
+    return defineComponent({
+        setup() {
+            const message = ref('Hello from toolbar!');
+            return { message };
+        },
+        template: `<div>{{ message }}</div>`
+    });
+}
+```
+
+The `overlay.js` file defines a Vue component that overlays the entire image canvas, allowing you to draw UI on top of the canvas.
+
+```js
+export async function createOverlay(pluginApi, store) {
+    const { defineComponent, ref } = await pluginApi.import('vue');
+    return defineComponent({
+        setup() {
+            const message = ref('Hello from overlay!');
+            return { message };
+        },
+        template: `<div>{{ message }}</div>`
+    });
 }
 ```
