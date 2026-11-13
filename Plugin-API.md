@@ -160,7 +160,7 @@ export async function install(pluginApi) {
         pluginApi.createMenuBarToolGroup({
             icon: 'bi bi-pencil-fill', // Bootstrap icon class name
             action: {
-                type: 'toolGroup,
+                type: 'toolGroup',
                 target: 'myGroup',
             },
             controls: [
