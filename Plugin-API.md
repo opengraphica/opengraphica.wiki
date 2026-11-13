@@ -89,7 +89,7 @@ You generally need 4 things for a tool:
 * **A controller class**, which handles the touch/mouse/pen input
 * **A toolbar UI**, which can hold inputs and buttons associated with that tool
 * **A overlay UI**, which can draw editor features on top of the image canvas, such as the outline of a brush
-* **A store**, which holds tool data that a 3 of the above can reference
+* **A store**, which holds tool data that all 3 of the above can reference
 
 Example plugin filesystem:
 
