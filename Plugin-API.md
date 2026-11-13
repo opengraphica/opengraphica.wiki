@@ -71,11 +71,11 @@ In your `main.js` file, import your i18n/*.json files and merge them with OpenGr
 ```js
 export async function install(pluginApi) {
     const [i18n, en, jp] = await Promise.all([
-        pluginApi.import('@/i18n'),
+        pluginApi.import('@/i18n/index'),
         pluginApi.import('#/i18n/en.json'),
         pluginApi.import('#/i18n/jp.json'),
     ]);
-    const { mergeMessages } = await pluginApi.import('@/i18n');
+    const { mergeMessages } = i18n;
     mergeMessages('en', en);
     mergeMessages('jp', jp);
 }
