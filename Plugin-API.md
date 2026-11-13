@@ -135,22 +135,25 @@ In your `main.js` file:
 export async function install(pluginApi) {
     // Install my-tool
     {
-        const [controller, overlay, store, toolbar] = Promise.all([
-            pluginApi.import('#/my-tool/controller.js'),
-            pluginApi.import('#/my-tool/overlay.js'),
-            pluginApi.import('#/my-tool/store.js'),
-            pluginApi.import('#/my-tool/toolbar.js'),
-        ]);
-
-        const myToolStore = await store.createStore(pluginApi);
+        const { createStore } = await pluginApi.import('#/my-tool/store.js');
+        const myToolStore = await createStore(pluginApi);
 
         // Create the tool so any piece of code can activate it.
         pluginApi.createTool({
             name: 'myTool',
             group: 'myGroup', // New or existing tool group
-            controller: await controller.createController(pluginApi, myToolStore),
-            overlay: await overlay.createOverlay(pluginApi, myToolStore),
-            toolbar: await toolbar.createToolbar(pluginApi, myToolStore),
+            controller: async () => {
+                const { createController } = await pluginApi.import('#/my-tool/controller.js');
+                return createController(pluginApi, myToolStore);
+            },
+            overlay: async () => {
+                const { createOverlay } = await pluginApi.import('#/my-tool/overlay.js');
+                return createOverlay(pluginApi, myToolStore);
+            },
+            toolbar: async () => {
+                const { createToolbar } = await pluginApi.import('#/my-tool/toolbar.js');
+                return createToolbar(pluginApi, myToolStore);
+            },
         });
 
         // Add an icon in the left menu bar to activate the tool
