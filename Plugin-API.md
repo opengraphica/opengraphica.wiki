@@ -194,7 +194,7 @@ The `controller.js` file should define the controller that listens to mouse/touc
 
 ```js
 export async function createController(pluginApi, store) {
-    const { BaseMovementController } = await pluginApi.import('@/tools/controllers/base-movement');
+    const { default: BaseMovementController } = await pluginApi.import('@/tools/controllers/base-movement');
     return class MyToolController extends BaseCanvasMovementController {
         onEnter() {
             super.onEnter();
@@ -203,7 +203,7 @@ export async function createController(pluginApi, store) {
         onLeave() {
             super.onLeave();
             // Runs when exiting this tool; another tool is selected.
-        },
+        }
         onPointerMove(e) {
             super.onPointerMove(e);
             console.log(this.lastCursorX, this.lastCursorY);
@@ -215,14 +215,32 @@ export async function createController(pluginApi, store) {
 The `toolbar.js` file defines a Vue component that is mounted at the bottom of the screen when the tool is selected. It can have various UI controls for your tool.
 
 ```js
+const template = `
+<div class="flex container items-center justify-center mx-auto">
+    <div class="og-toolbar-overlay">
+        <div class="og-toolbar-tool-selector">
+            <span class="bi bi-plugin my-1" aria-hidden="true"></span>
+            <span class="og-toolbar-tool-selector__description">
+                {{ t('toolbar.general.settings') }}
+            </span>
+        </div>
+        <div class="flex items-center px-4">
+            {{ message }}
+        </div>
+    </div>
+</div>
+`;
+
 export async function createToolbar(pluginApi, store) {
     const { defineComponent, ref } = await pluginApi.import('vue');
+    const { useI18n } = await pluginApi.import('vue-i18n');
     return defineComponent({
+        template,
         setup() {
+            const { t } = useI18n();
             const message = ref('Hello from toolbar!');
-            return { message };
+            return { t, message };
         },
-        template: `<div>{{ message }}</div>`
     });
 }
 ```
