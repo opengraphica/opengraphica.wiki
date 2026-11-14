@@ -159,14 +159,14 @@ export async function install(pluginApi) {
         // Add an icon in the left menu bar to activate the tool
         pluginApi.createMenuBarToolGroup({
             definition: {
-                icon: 'bi bi-pencil-fill', // Bootstrap icon class name
+                icon: 'bi bi-plugin', // Bootstrap icon class name
                 action: {
                     type: 'toolGroup',
                     target: 'myGroup',
                 },
                 controls: [
                     {
-                        icon: 'bi bi-pencil-fill', // Bootstrap icon class name
+                        icon: 'bi bi-plugin', // Bootstrap icon class name
                         action: {
                             type: 'tool',
                             target: 'myTool',
