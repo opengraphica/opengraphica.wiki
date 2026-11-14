@@ -251,7 +251,7 @@ The `overlay.js` file defines a Vue component that overlays the entire image can
 const template = `
 <div class="og-canvas-overlay is-full-canvas-area">
     <div
-        class="absolute!"
+        class="absolute"
         :style="{
             transform: cssViewTransform,
             transformOrigin: '0 0',
