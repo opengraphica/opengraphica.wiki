@@ -281,3 +281,131 @@ export async function createOverlay(pluginApi, store) {
     });
 }
 ```
+
+## Adding a New Module
+
+Modules are functions or UI dialogs that run once and disappear. They don't rely on mouse input over the image canvas, just a small form to fill out and do pretty much anything.
+
+Example plugin filesystem:
+
+```
+plugin.zip
+├── package.json
+├── main.js
+├── i18n
+|   └── en.json
+└── my-module
+    └── dialog.js
+```
+
+In each of your i18n language files, create some definitions for text that shows in the GUI:
+
+```json
+{
+    "dock": {
+        "settings": {
+            "file": {
+                "menu": {
+                    "myModule": "Run My Module"
+                }
+            }
+        }
+    },
+    "module": {
+        "myModule": {
+            "title": "My Module"
+        }
+    },
+    "moduleGroup": {
+        "myGroup": {
+            "name": "My Group",
+            "description": "Short description of what the group is for",
+            "modules": {
+                "myModule": {
+                    "name": "My Module",
+                    "description": "Short description of what it does"
+                }
+            }
+        }
+    }
+}
+```
+
+In your `main.js` file:
+
+```js
+export async function install(pluginApi) {
+    // Install my-module
+    {
+        // Create the module so any piece of code can run it.
+        pluginApi.createModule({
+            name: 'myModule',
+            group: 'myGroup', // New or existing module group
+            dialog: async () => {
+                const { createDialog } = await pluginApi.import('#/my-module/dialog.js');
+                return createDialog(pluginApi);
+            },
+        });
+
+        // Add a menu option in the settings dock to run the module
+        // Based on this confguration, i18n text is pulled from t('dock.settings.file.menu.myModule')
+        pluginApi.createSettingsDockMenuItem({
+            tab: 'file',
+            item: {
+                icon: 'bi bi-plugin',
+                name: 'myModule',
+            },
+        });
+    }
+}
+```
+
+Your `dialog.js` file is a Vue component which contains the dialog content, and does whatever you want.
+
+```js
+const template = `
+<form action="#" @submit.prevent="onApply">
+    <p>{{ message }}</p>
+    <div class="text-right">
+        <og-button type="button" outline solid @click="onCancel">{{ t('button.cancel') }}</og-button>
+        <og-button solid primary class="ml-3!">{{ t('button.apply') }}</og-button>
+    </div>
+</form>
+`;
+
+export async function createDialog(pluginApi) {
+    const { defineComponent, ref } = await pluginApi.import('vue');
+    const { useI18n } = await pluginApi.import('vue-i18n');
+    const { default: OgButton } = await pluginApi.import('@/ui/element/button.vue');
+    return defineComponent({
+        components: [OgButton],
+        template,
+        props: {
+            isDialog: {
+                type: Boolean,
+                default: false
+            },
+            dialogOpened: {
+                type: Boolean,
+                default: false
+            },
+        },
+        emits: ['update:title', 'close'],
+        setup(props, { emit }) {
+            emit('update:title', 'module.myModule.title');
+            const { t } = useI18n();
+            const message = ref('Hello from module!');
+
+            function onCancel() {
+                emit('close');
+            }
+
+            function onApply() {
+                emit('close');
+            }
+
+            return { t, message, onCancel, onApply };
+        },
+    });
+}
+```
