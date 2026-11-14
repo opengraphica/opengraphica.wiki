@@ -157,7 +157,7 @@ export async function install(pluginApi) {
         });
 
         // Add an icon in the left menu bar to activate the tool
-        pluginApi.createMenuBarToolGroup(
+        pluginApi.createMenuBarToolGroup({
             definition: {
                 icon: 'bi bi-pencil-fill', // Bootstrap icon class name
                 action: {
