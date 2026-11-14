@@ -248,14 +248,36 @@ export async function createToolbar(pluginApi, store) {
 The `overlay.js` file defines a Vue component that overlays the entire image canvas, allowing you to draw UI on top of the canvas.
 
 ```js
+const template = `
+<div class="og-canvas-overlay is-full-canvas-area">
+    <div
+        class="absolute!"
+        :style="{
+            transform: cssViewTransform,
+            transformOrigin: '0 0',
+            color: '#000000',
+        }"
+    >
+        {{ message }}
+    </div>
+</div>
+>
+`;
+
 export async function createOverlay(pluginApi, store) {
     const { defineComponent, ref } = await pluginApi.import('vue');
     return defineComponent({
+        template,
+        props: {
+            cssViewTransform: {
+                type: String,
+                default: 'matrix(1, 0, 0, 1, 0, 0)',
+            },
+        },
         setup() {
             const message = ref('Hello from overlay!');
             return { message };
         },
-        template: `<div>{{ message }}</div>`
     });
 }
 ```
