@@ -76,8 +76,8 @@ export async function install(pluginApi) {
         pluginApi.import('#/i18n/jp.json'),
     ]);
     const { mergeMessages } = i18n;
-    mergeMessages('en', en);
-    mergeMessages('jp', jp);
+    mergeMessages('en', en.default);
+    mergeMessages('jp', jp.default);
 }
 ```
 
