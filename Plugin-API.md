@@ -380,16 +380,6 @@ export async function createDialog(pluginApi) {
     return defineComponent({
         components: [OgButton],
         template,
-        props: {
-            isDialog: {
-                type: Boolean,
-                default: false
-            },
-            dialogOpened: {
-                type: Boolean,
-                default: false
-            },
-        },
         emits: ['update:title', 'close'],
         setup(props, { emit }) {
             emit('update:title', 'module.myModule.title');
