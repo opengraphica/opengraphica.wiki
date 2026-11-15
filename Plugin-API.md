@@ -366,7 +366,7 @@ Your `dialog.js` file is a Vue component which contains the dialog content, and 
 const template = `
 <form action="#" @submit.prevent="onApply">
     <p>{{ message }}</p>
-    <div class="text-right">
+    <div class="mt-4 text-right">
         <og-button type="button" outline solid @click="onCancel">{{ t('button.cancel') }}</og-button>
         <og-button solid primary class="ml-3!">{{ t('button.apply') }}</og-button>
     </div>
@@ -378,7 +378,7 @@ export async function createDialog(pluginApi) {
     const { useI18n } = await pluginApi.import('vue-i18n');
     const { default: OgButton } = await pluginApi.import('@/ui/element/button.vue');
     return defineComponent({
-        components: [OgButton],
+        components: { OgButton },
         template,
         emits: ['update:title', 'close'],
         setup(props, { emit }) {
