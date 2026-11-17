@@ -36,7 +36,7 @@ The "name" refers to a key in [src/i18n/en.json](https://github.com/opengraphica
 
 ## Creating the GLSL Shader and Class
 
-You will need to create a typescript file inside of [src/canvas/filters](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the file should be `src/canvas/filters/example-effect123.ts`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
+You will need to create a typescript file inside of [src/renderers/common/filters](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/common/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the file should be `src/renderers/common/filters/example-effect123.ts`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
 
 The purpose of this file is to define the editing parameters of the effect. Here is boilerplate code for `example-effect123.ts`:
 
@@ -192,7 +192,7 @@ In the `en.json` file you must define the names of each param like so:
 
 ## Background Processing
 
-You must modify [src/canvas/filters/filter-classes-by-name](https://github.com/opengraphica/opengraphica/blob/master/src/canvas/filters/filter-classes-by-name.ts) to export your `example-effect123.ts` class by its filter name so the web worker that processes the effect in the background has access to it.
+You must modify [src/renderers/common/filters/filter-classes-by-name](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/common/filters/filter-classes-by-name.ts) to export your `example-effect123.ts` class by its filter name so the web worker that processes the effect in the background has access to it.
 
 
 
