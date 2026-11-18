@@ -77,14 +77,14 @@ export default class BrightnessCanvasFilter implements CanvasFilter<ExampleEffec
 
 Inside the [src/renderers/webgl2/backend/filters](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/webgl2/backend/filters) folder, create a fragment shader file with the same name, e.g. `example-effect123.frag`. This fragment shader will process the effect in realtime on the GPU.
 
-This is a basic fragment shader that defines the parameters in the `example-effect123.ts` file above as uniforms, and uses them to modify the red and green channel of the image.
+This is a basic fragment shader that defines the parameters in the `example-effect123.ts` file above as uniforms, and uses them to modify the red, green, and blue channels of the image.
 
 ```glsl
 float pParam1;
-float pParam2;
+vec2 pParam2;
 
 vec4 processExampleEffect123(vec4 color, vec2 uv) {
-    return vec4(color.r * param1, color.g * param2, color.b, color.a);
+    return vec4(color.r * param1, color.g * param2.x, color.b * param2.y, color.a);
 }
 ```
 
