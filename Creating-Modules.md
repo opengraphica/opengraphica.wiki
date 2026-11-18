@@ -1,5 +1,7 @@
 Modules are functions or small UI dialogs that are meant to execute once then disappear. An example of this would be the file open dialog or file export dialogs.
 
+This documentation covers modifying the OpenGraphica source code. If you wish to create a plugin that adds a module to OpenGraphica, also see [Plugin API](Plugin-API).
+
 ## Configuration
 
 The list of all modules is configured in [src/config/module-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/module-groups.json). Every module must be categorized into a group. Groups cannot be nested.
