@@ -85,7 +85,7 @@ export async function install(pluginApi) {
 
 Tools in OpenGraphica read the touch/mouse/pen input on the image canvas in order to edit the image. An icon to select a tool shows up in the menu bar on the left (by default), and tools may have their own toolbar which shows on the bottom (by default).
 
-For more details, see [Creating Tools](../Creating-Tools). The following section will cover how to add them from a plugin.
+For more details, see [Creating Tools](Creating-Tools). The following section will cover how to add them from a plugin.
 
 You generally need 4 things for a tool:
 * **A controller class**, which handles the touch/mouse/pen input
@@ -288,7 +288,7 @@ export async function createOverlay(pluginApi, store) {
 
 Modules are functions or UI dialogs that run once and disappear. They don't rely on mouse input over the image canvas, just a small form to fill out and do pretty much anything.
 
-For more details, see [Creating Modules](../Creating-Modules). The following section will cover how to add them from a plugin.
+For more details, see [Creating Modules](Creating-Modules). The following section will cover how to add them from a plugin.
 
 Example plugin filesystem:
 
@@ -412,7 +412,7 @@ export async function createDialog(pluginApi) {
 
 Effects are [GLSL Shaders](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) that can change how a layer looks in a wide variety of ways (color adjustment, blurring, etc). https://www.shadertoy.com/ is a good resource to see the possibilities of applying a shader to an image. Effects are called "filters" internally in the codebase.
 
-For more details, see [Creating Effects](../Creating-Effects). The following section will cover how to add them from a plugin.
+For more details, see [Creating Effects](Creating-Effects). The following section will cover how to add them from a plugin.
 
 Example plugin filesystem:
 
