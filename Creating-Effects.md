@@ -83,8 +83,22 @@ This is a basic fragment shader that defines the parameters in the `example-effe
 float pParam1;
 float pParam2;
 
-vec4 processExampleEffect123(vec4 color) {
+vec4 processExampleEffect123(vec4 color, vec2 uv) {
     return vec4(color.r * param1, color.g * param2, color.b, color.a);
+}
+```
+
+OpenGraphica relies on naming conventions inside the fragment shader in order to stack effects on top of each other.
+* The name of your shader function should be 'process' + your effect's name in PascalCase.
+* The name of the shader uniforms should be 'p' + the uniform's name in PascalCase.
+* The name of constants should be prefixed with your effect's name in PascalCase.
+* Do not create other functions inside of the shader. This can cause errors when layering the effect multiple times.
+
+In addition, a special function called `sampleBackbuffer()` can sample the layer's texture at a different uv coordinate. If you use this function, then the `vec4 color` parameter will no longer contain the layer's color (for efficiency). Here is an example of sampling the original image texture upside down:
+
+```glsl
+vec4 processExampleEffect123(vec4 color, vec2 uv) {
+    return sampleBackbuffer(vec2(uv.x, 1.0 - uv.y));
 }
 ```
 
