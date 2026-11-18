@@ -1,5 +1,7 @@
 Effects are [GLSL shaders](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) that can change how a layer looks in a wide variety of ways (color adjustment, blurring, etc). [https://www.shadertoy.com/](https://www.shadertoy.com/) is a good resource to see the possibilities of applying a shader to an image. Effects are called "filters" internally in the codebase.
 
+This documentation covers modifying the OpenGraphica source code. If you wish to create a plugin that adds an effect to OpenGraphica, also see [Plugin API](Plugin-API).
+
 ## Configuration
 
 The list of all effects is configured in [src/config/layer-filters.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layer-filters.json). Every effect must have an associated group that it is categorized into. You should add your new effect here with a camelCase name.
