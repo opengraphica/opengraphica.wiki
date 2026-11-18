@@ -85,6 +85,8 @@ export async function install(pluginApi) {
 
 Tools in OpenGraphica read the touch/mouse/pen input on the image canvas in order to edit the image. An icon to select a tool shows up in the menu bar on the left (by default), and tools may have their own toolbar which shows on the bottom (by default).
 
+For more details, see [Creating Tools](../Creating-Tools). The following section will cover how to add them from a plugin.
+
 You generally need 4 things for a tool:
 * **A controller class**, which handles the touch/mouse/pen input
 * **A toolbar UI**, which can hold inputs and buttons associated with that tool
@@ -286,6 +288,8 @@ export async function createOverlay(pluginApi, store) {
 
 Modules are functions or UI dialogs that run once and disappear. They don't rely on mouse input over the image canvas, just a small form to fill out and do pretty much anything.
 
+For more details, see [Creating Modules](../Creating-Modules). The following section will cover how to add them from a plugin.
+
 Example plugin filesystem:
 
 ```
@@ -403,3 +407,112 @@ export async function createDialog(pluginApi) {
     });
 }
 ```
+
+## Adding a New Effect
+
+Effects are [GLSL Shaders](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) that can change how a layer looks in a wide variety of ways (color adjustment, blurring, etc). https://www.shadertoy.com/ is a good resource to see the possibilities of applying a shader to an image. Effects are called "filters" internally in the codebase.
+
+For more details, see [Creating Effects](../Creating-Effects). The following section will cover how to add them from a plugin.
+
+Example plugin filesystem:
+
+```
+plugin.zip
+├── package.json
+├── main.js
+├── i18n
+|   └── en.json
+└── my-effect
+    ├── my-effect.frag
+    └── my-effect.js
+```
+
+In each of your i18n language files, create some definitions for text that shows in the GUI:
+
+```json
+{
+    "layerFilter": {
+        "myEffect": {
+            "name": "My Effect",
+            "param": {
+                "param1": "Custom Param 1",
+                "param2": "Custom Param 2"
+            }
+        }
+    },
+    "layerFilterGroup": {
+        "myEffectGroup": {
+            "name": "My Effect Group"
+        }
+    }
+}
+```
+
+In your `main.js` file:
+
+```js
+export async function install(pluginApi) {
+    // Install my-effect
+    {
+        // Create the effect (filter) so any piece of code can run it.
+        pluginApi.createFilter({
+            name: 'myEffect',
+            group: 'myEffectGroup', // New or existing effect group
+            schemaClass: async () => {
+                const { createEffectSchema } = await pluginApi.import('#/my-effect/my-effect.js');
+                return createEffectSchema(pluginApi);
+            },
+            fragmentShader: async () => {
+                return await pluginApi.import('#/my-effect/my-effect.frag');
+            },
+        });
+    }
+}
+```
+
+In your `my-effect.js` file, define the parameters / inputs that the user can change to configure how the effect looks.
+
+```js
+export function createEffectSchema(pluginApi) {
+    return class MyEffectCanvasFilter {
+        constructor() {
+            this.name = 'myEffect';
+            this.params = {};
+        }
+
+        getEditConfig() {
+            param1: {
+                type: 'percentageRange',
+                default: [0, 1],
+                preview: [0, 1],
+                min: 0,
+                max: 1,
+            },
+            param2: {
+                type: 'percentage',
+                default: 0,
+                preview: 0.5,
+                min: -1,
+                max: 1,
+            }
+        }
+    }
+}
+```
+
+In your `my-effect.frag` file, define the GLSL shader for the effect. OpenGraphica relies on specific naming conventions for this shader to be applied correctly.
+
+* The name of your shader function should be 'process' + your effect's name in PascalCase.
+* The name of the shader uniforms should be 'p' + the uniform's name in PascalCase.
+* The name of constants should be prefixed with your effect's name in PascalCase.
+* Do not create other functions inside of the shader. This can cause errors when layering the effect multiple times.
+
+```frag
+uniform vec2 pParam1;
+uniform float pParam2;
+
+vec4 processBrightness(vec4 color, vec2 uv) {
+    return vec4(1.0, color.gba);
+}
+```
+
