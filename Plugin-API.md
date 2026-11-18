@@ -355,6 +355,10 @@ export async function install(pluginApi) {
                 icon: 'bi bi-plugin',
                 name: 'myModule',
             },
+            action: {
+                type: 'runModule',
+                target: 'myGroup/myModule',
+            },
         });
     }
 }
