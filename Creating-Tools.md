@@ -1,6 +1,6 @@
 Tools can be used to manipulate the image canvas with positional mouse/touch/pen input.
 
-This documentation covers modifying the OpenGraphica source code. If you wish to create a plugin that adds a tool to OpenGraphica, also see [Plugin API](../Plugin-API).
+This documentation covers modifying the OpenGraphica source code. If you wish to create a plugin that adds a tool to OpenGraphica, also see [Plugin API](Plugin-API).
 
 ## Tool Group Configuration
 
