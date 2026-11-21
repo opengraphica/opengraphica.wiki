@@ -435,8 +435,8 @@ In each of your i18n language files, create some definitions for text that shows
         "myEffect": {
             "name": "My Effect",
             "param": {
-                "param1": "Custom Param 1",
-                "param2": "Custom Param 2"
+                "param1": "Param 1",
+                "param2": "Param 2"
             }
         }
     },
