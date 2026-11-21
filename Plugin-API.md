@@ -481,19 +481,21 @@ export function createEffectSchema(pluginApi) {
         }
 
         getEditConfig() {
-            param1: {
-                type: 'percentageRange',
-                default: [0, 1],
-                preview: [0, 1],
-                min: 0,
-                max: 1,
-            },
-            param2: {
-                type: 'percentage',
-                default: 0,
-                preview: 0.5,
-                min: -1,
-                max: 1,
+            return {
+                param1: {
+                    type: 'percentageRange',
+                    default: [0, 1],
+                    preview: [0, 1],
+                    min: 0,
+                    max: 1,
+                },
+                param2: {
+                    type: 'percentage',
+                    default: 0,
+                    preview: 0.5,
+                    min: -1,
+                    max: 1,
+                }
             }
         }
     }
