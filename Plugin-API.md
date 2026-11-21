@@ -424,7 +424,8 @@ plugin.zip
 |   └── en.json
 └── my-effect
     ├── my-effect.frag
-    └── my-effect.js
+    ├── my-effect.js
+    └── preview.png
 ```
 
 In each of your i18n language files, create some definitions for text that shows in the GUI:
@@ -458,6 +459,9 @@ export async function install(pluginApi) {
         pluginApi.createFilter({
             name: 'myEffect',
             group: 'myEffectGroup', // New or existing effect group
+            previewThumbnail: async () => {
+                return await pluginApi.import('#/my-effect/preview.png');
+            },
             schemaClass: async () => {
                 const { createEffectSchema } = await pluginApi.import('#/my-effect/my-effect.js');
                 return createEffectSchema(pluginApi);
@@ -518,3 +522,4 @@ vec4 processBrightness(vec4 color, vec2 uv) {
 }
 ```
 
+The `preview.png` should be a thumbnail image that represents how the effect will look. Use the file at [/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora](https://github.com/opengraphica/opengraphica/blob/master/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora) as a template to generate the png.
