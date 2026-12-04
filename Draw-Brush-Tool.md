@@ -56,7 +56,7 @@ This delays how long it takes for the **color blending strength** value to take 
 
 A value of 0 (nearly) instantaneously uses the underlying image color, and a value of 1 takes a very long time to transition colors. The value range was tuned based on usefulness. Lower spacing values will impact the transition speed.
 
-### Concentration (FUTURE WORK)
+### Concentration
 
 This is a value from 0 to 1 of how much the alpha of the underlying image impacts the alpha of the brush stroke. At a value of 0, the underlying canvas alpha is fully blended with the brush stroke, and a value of 1 the brush uses normal overlay transparency.
 
