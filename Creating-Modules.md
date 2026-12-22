@@ -4,7 +4,7 @@ This documentation covers modifying the OpenGraphica source code. If you wish to
 
 ## Configuration
 
-The list of all modules is configured in [src/config/module-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/module-groups.json). Every module must be categorized into a group. Groups cannot be nested.
+The list of all modules is configured in [src/config/module-groups.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/module-groups.json). Every module must be categorized into a group. Groups cannot be nested.
 
 Example `module-groups.json`:
 
@@ -39,15 +39,15 @@ This example shows a single module group with 2 modules inside. "exampleGroup", 
 
 **Function Module**
 
-In "exampleFunctionModule", the "target" is a combination of filesystem path to a typescript module, and a function name to call in that module. Modules are stored inside [src/modules](https://github.com/opengraphica/opengraphica/tree/master/src/modules). In this case, "example-group" is a folder name, "example-function-module" is a file name (without the .ts extension added), and "doExampleWork" is the name of a function inside of the example-function-module.ts file to call.
+In "exampleFunctionModule", the "target" is a combination of filesystem path to a typescript module, and a function name to call in that module. Modules are stored inside [src/modules](https://github.com/opengraphica/opengraphica/tree/main/src/modules). In this case, "example-group" is a folder name, "example-function-module" is a file name (without the .ts extension added), and "doExampleWork" is the name of a function inside of the example-function-module.ts file to call.
 
 **UI Module**
 
-In "exampleUiModule", the "target" is the name of a Vue component inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/master/src/ui/module) folder, except "module-" is automatically prepended to this name and the ".vue" extension is excluded in the configuration. Thus, when "example" is specified as the target, it looks for a file called "module-example.vue". When this module runs, that Vue component will be opened inside of a modal dialog.
+In "exampleUiModule", the "target" is the name of a Vue component inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/main/src/ui/module) folder, except "module-" is automatically prepended to this name and the ".vue" extension is excluded in the configuration. Thus, when "example" is specified as the target, it looks for a file called "module-example.vue". When this module runs, that Vue component will be opened inside of a modal dialog.
 
 ## Running Modules
 
-Any module defined in `module-groups.json` can be run by calling the `runModule` function exported from [src/modules/index.ts](https://github.com/opengraphica/opengraphica/blob/master/src/modules/index.ts).
+Any module defined in `module-groups.json` can be run by calling the `runModule` function exported from [src/modules/index.ts](https://github.com/opengraphica/opengraphica/blob/main/src/modules/index.ts).
 
 Example Typescript:
 
@@ -65,7 +65,7 @@ You should use this command instead of importing the module directly because it 
 
 ## Creating Function Modules
 
-Inside of the [src/modules](https://github.com/opengraphica/opengraphica/tree/master/src/modules) folder, create a folder (or reuse an existing folder) for your module group. In our `module-groups.json` example above, we would name this folder `example-group`.
+Inside of the [src/modules](https://github.com/opengraphica/opengraphica/tree/main/src/modules) folder, create a folder (or reuse an existing folder) for your module group. In our `module-groups.json` example above, we would name this folder `example-group`.
 
 Inside of that `example-group` folder, create a Typescript file called `example-function-module.ts`. That typescript file would export a function with the name that was specified, `doExampleWork`.
 
@@ -79,7 +79,7 @@ export async function doExampleWork(): Promise<void> {
 
 ## Creating UI Modules
 
-Inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/master/src/ui/module) folder, create a file called `module-[NAME-OF-TARGET].vue`. In our `module-groups.json` example above, this file name would be `module-example.vue`.
+Inside of the [src/ui/module](https://github.com/opengraphica/opengraphica/tree/main/src/ui/module) folder, create a file called `module-[NAME-OF-TARGET].vue`. In our `module-groups.json` example above, this file name would be `module-example.vue`.
 
 Example `module-example.vue` file:
 
@@ -126,9 +126,9 @@ The UI module example above is fairly barebones. It will open inside of a modal 
 
 **There's one more step.**
 
-After you create the UI, it needs to be imported by [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module/module.vue) in order for the application to recognize it in the build.
+After you create the UI, it needs to be imported by [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/main/src/ui/module/module.vue) in order for the application to recognize it in the build.
 
-In the components section of [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/master/src/ui/module/module.vue), add the import for `module-example.vue`. It will look something like this:
+In the components section of [src/ui/module/module.vue](https://github.com/opengraphica/opengraphica/blob/main/src/ui/module/module.vue), add the import for `module-example.vue`. It will look something like this:
 
 ```
     // ...
