@@ -6,7 +6,7 @@ This documentation covers modifying the OpenGraphica source code. If you wish to
 
 All tools are organized into groups. Although, some tool groups may only have 1 tool inside them in which case that tool is automatically selected. The first step to creating a tool is deciding both the tool name and tool group name.
 
-Modify [src/config/tool-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/tool-groups.json) to add the basic definition for your tool and tool group.
+Modify [src/config/tool-groups.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/tool-groups.json) to add the basic definition for your tool and tool group.
 
 Example tool-groups.json
 
@@ -28,11 +28,11 @@ Example tool-groups.json
 
 In this example, "exampleGroup" and "exampleTool" are programmatic identifiers for the tool group and tool respectively, that will be used to select the tool.
 
-The "controller" property is the filename (without extension) of a typescript file in [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/tools/controllers) that handles user interaction with the image canvas when the tool is selected. In this example, since the controller is called "example-tool", it will look for the file `src/tools/controllers/example-tool.ts`.
+The "controller" property is the filename (without extension) of a typescript file in [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/main/src/tools/controllers) that handles user interaction with the image canvas when the tool is selected. In this example, since the controller is called "example-tool", it will look for the file `src/tools/controllers/example-tool.ts`.
 
 ## Tool Canvas Controller
 
-Canvas controllers are used to manipulate the image layers based on user input. Canvas controllers are located at [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/master/src/tools/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
+Canvas controllers are used to manipulate the image layers based on user input. Canvas controllers are located at [src/tools/controllers](https://github.com/opengraphica/opengraphica/tree/main/src/tools/controllers). In the previous section, we referenced an example controller called `example-tool.ts`.
 
 Example `example-tool.ts` file:
 
@@ -163,9 +163,9 @@ In order to communicate between the toolbar and controller, it is useful to have
 
 ## Adding a UI Shortcut to Select the Tool
 
-So far everything that has been done has programmatically defined the tool functionality. You may want to add an icon that the user can click to select the tool. This is done in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json) and [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/default-dnd-layout.json).
+So far everything that has been done has programmatically defined the tool functionality. You may want to add an icon that the user can click to select the tool. This is done in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/layout-shortcut-groups.json) and [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/default-dnd-layout.json).
 
-Create the definition of the button that selects the tool when clicked inside of [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json).
+Create the definition of the button that selects the tool when clicked inside of [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/layout-shortcut-groups.json).
 
 ```
 {
@@ -191,7 +191,7 @@ This creates a button that displays the bootstrap wrench icon inside of it. When
 
 The "action" object defines what happens when the button is clicked. In this case, we assign it to the "exampleGroup" that we created earlier  in `src/config/tool-groups.json`. When the user clicks the icon, the first tool in that group will be selected. Other tools may be selected by right clicking on the icon or clicking it again after the group is already selected.
 
-Finally, this shortcut group defined above needs to be added to the overall application layout in [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/default-dnd-layout.json).
+Finally, this shortcut group defined above needs to be added to the overall application layout in [src/config/default-dnd-layout.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/default-dnd-layout.json).
 
 ```
 {
@@ -207,4 +207,4 @@ Finally, this shortcut group defined above needs to be added to the overall appl
 }
 ```
 
-I won't cover the specifics of this file here, but add the tool to the "tools" array. "exampleTool" in this case is the name of the shortcut defined in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layout-shortcut-groups.json).
+I won't cover the specifics of this file here, but add the tool to the "tools" array. "exampleTool" in this case is the name of the shortcut defined in [src/config/layout-shortcut-groups.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/layout-shortcut-groups.json).
