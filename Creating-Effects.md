@@ -4,7 +4,7 @@ This documentation covers modifying the OpenGraphica source code. If you wish to
 
 ## Configuration
 
-The list of all effects is configured in [src/config/layer-filters.json](https://github.com/opengraphica/opengraphica/blob/master/src/config/layer-filters.json). Every effect must have an associated group that it is categorized into. You should add your new effect here with a camelCase name.
+The list of all effects is configured in [src/config/layer-filters.json](https://github.com/opengraphica/opengraphica/blob/main/src/config/layer-filters.json). Every effect must have an associated group that it is categorized into. You should add your new effect here with a camelCase name.
 
 ```json
 {
@@ -15,7 +15,7 @@ The list of all effects is configured in [src/config/layer-filters.json](https:/
 }
 ```
 
-The "name" refers to a key in [src/i18n/en.json](https://github.com/opengraphica/opengraphica/blob/master/src/i18n/en.json) that will be used as the display name for the effect. The group is a camelCase identifier for the effect group, which you invent here. The associated sections for modifying effect naming in en.json look like, as follows:
+The "name" refers to a key in [src/i18n/en.json](https://github.com/opengraphica/opengraphica/blob/main/src/i18n/en.json) that will be used as the display name for the effect. The group is a camelCase identifier for the effect group, which you invent here. The associated sections for modifying effect naming in en.json look like, as follows:
 
 ```json
 {
@@ -38,7 +38,7 @@ The "name" refers to a key in [src/i18n/en.json](https://github.com/opengraphica
 
 ## Creating the GLSL Shader and Class
 
-You will need to create a typescript file inside of [src/renderers/common/filters](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/common/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the file should be `src/renderers/common/filters/example-effect123.ts`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
+You will need to create a typescript file inside of [src/renderers/common/filters](https://github.com/opengraphica/opengraphica/blob/main/src/renderers/common/filters) that is the name of your effect using the kebab-case naming convention. For example, if your effect is called "exampleEffect123" the file should be `src/renderers/common/filters/example-effect123.ts`. Following this naming convention exactly is important, since code is imported automatically based on the effect name.
 
 The purpose of this file is to define the editing parameters of the effect. Here is boilerplate code for `example-effect123.ts`:
 
@@ -75,7 +75,7 @@ export default class BrightnessCanvasFilter implements CanvasFilter<ExampleEffec
 }
 ```
 
-Inside the [src/renderers/webgl2/backend/filters](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/webgl2/backend/filters) folder, create a fragment shader file with the same name, e.g. `example-effect123.frag`. This fragment shader will process the effect in realtime on the GPU.
+Inside the [src/renderers/webgl2/backend/filters](https://github.com/opengraphica/opengraphica/blob/main/src/renderers/webgl2/backend/filters) folder, create a fragment shader file with the same name, e.g. `example-effect123.frag`. This fragment shader will process the effect in realtime on the GPU.
 
 This is a basic fragment shader that defines the parameters in the `example-effect123.ts` file above as uniforms, and uses them to modify the red, green, and blue channels of the image.
 
@@ -112,7 +112,7 @@ Otherwise, if `constant` is omitted or false, the param will be passed as a unif
 
 Specific data types are supported for the shader params. Here is an example of how all of the different param types are displayed in the effect editing dialog:
 
-![threejs camera diagram](https://github.com/opengraphica/opengraphica/blob/master/docs/images/create-effect-edit-params-dialog-example.png?raw=true)
+![threejs camera diagram](https://github.com/opengraphica/opengraphica/blob/main/docs/images/create-effect-edit-params-dialog-example.png?raw=true)
 
 This is the edit config which results in the dialog above:
 
@@ -208,7 +208,5 @@ In the `en.json` file you must define the names of each param like so:
 
 ## Background Processing
 
-You must modify [src/renderers/common/filters/filter-classes-by-name](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/common/filters/filter-classes-by-name.ts) to export your `example-effect123.ts` class by its filter name so the web worker that processes the effect in the background has access to it.
-
-
+You must modify [src/renderers/common/filters/filter-classes-by-name](https://github.com/opengraphica/opengraphica/blob/main/src/renderers/common/filters/filter-classes-by-name.ts) to export your `example-effect123.ts` class by its filter name so the web worker that processes the effect in the background has access to it.
 
