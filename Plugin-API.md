@@ -37,7 +37,7 @@ export async function install(pluginApi) {
 
 ## Importing Code from OpenGraphica
 
-It would be difficult to write a plugin without being able to read the state of the OpenGraphica editor. Generally, any TypeScript file [in the OpenGraphica source code](https://github.com/opengraphica/opengraphica/tree/master/src) may be imported into your plugin by using the `pluginApi.import()` function.
+It would be difficult to write a plugin without being able to read the state of the OpenGraphica editor. Generally, any TypeScript file [in the OpenGraphica source code](https://github.com/opengraphica/opengraphica/tree/main/src) may be imported into your plugin by using the `pluginApi.import()` function.
 
 For example, if you want to read the list of layers:
 
@@ -192,7 +192,7 @@ export async function createStore(pluginApi) {
 }
 ```
 
-The `controller.js` file should define the controller that listens to mouse/touch/pen input. See [the base controller](https://github.com/opengraphica/opengraphica/blob/master/src/tools/controllers/base.ts) for the types of input event callback functions that exist.
+The `controller.js` file should define the controller that listens to mouse/touch/pen input. See [the base controller](https://github.com/opengraphica/opengraphica/blob/main/src/tools/controllers/base.ts) for the types of input event callback functions that exist.
 
 ```js
 export async function createController(pluginApi, store) {
@@ -522,4 +522,4 @@ vec4 processBrightness(vec4 color, vec2 uv) {
 }
 ```
 
-The `preview.png` should be a thumbnail image that represents how the effect will look. Use the file at [/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora](https://github.com/opengraphica/opengraphica/blob/master/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora) as a template to generate the png.
+The `preview.png` should be a thumbnail image that represents how the effect will look. Use the file at [/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora](https://github.com/opengraphica/opengraphica/blob/main/src/assets/images/module/layer/layer-effect-browser/thumbnail/effect-thumbnail-base.ora) as a template to generate the png.
