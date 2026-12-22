@@ -10,7 +10,7 @@ Any part of the editor which is configurable as a user preference can be changed
 OpenGraphica.emit('store.setPreference', { key: 'showWelcomeScreenAtStart', value: false });
 ```
 
-[Check the source code](https://github.com/opengraphica/opengraphica/blob/master/src/store/preferences.ts) to see the list of available preferences which can be modified.
+[Check the source code](https://github.com/opengraphica/opengraphica/blob/main/src/store/preferences.ts) to see the list of available preferences which can be modified.
 
 You typically would want to change preferences before you call `OpenGraphica.mount()`, to ensure they take effect immediately on app load.
 
@@ -95,6 +95,6 @@ OpenGraphica.emit('store.setPreference', {
 
 When you set this preference, the "Export" and "Save As" options are removed, and replaced with a "Save" option which calls your custom function.
 
-![save button replacement](https://github.com/opengraphica/opengraphica/blob/master/docs/images/opengraphica-api-vendor-save-example.png?raw=true)
+![save button replacement](https://github.com/opengraphica/opengraphica/blob/main/docs/images/opengraphica-api-vendor-save-example.png?raw=true)
 
 You can combine this with the image export API described above to extract the image from the editor.
