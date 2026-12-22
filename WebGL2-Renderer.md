@@ -1,35 +1,35 @@
 The main rendering backend of OpenGraphica is a WebGL2 canvas renderer using the [three.js](https://threejs.org/) library.
 
 Source Code:  
-https://github.com/opengraphica/opengraphica/tree/master/src/renderers/webgl2
+https://github.com/opengraphica/opengraphica/tree/main/src/renderers/webgl2
 
 ## Frontend
 
 The renderer frontend is a class that all of the main thread UI code has access to. It has the following jobs:
 * Exposes public functions which allow the application to ask the renderer to render things
-* Listens to [app emitter](https://github.com/opengraphica/opengraphica/blob/master/src/lib/emitter.ts) events and uses them to update renderer state
-* Uses Vue watchers to listen to the state of various stores, such as the [Working File Store](https://github.com/opengraphica/opengraphica/blob/master/src/store/working-file.ts), to update renderer state
+* Listens to [app emitter](https://github.com/opengraphica/opengraphica/blob/main/src/lib/emitter.ts) events and uses them to update renderer state
+* Uses Vue watchers to listen to the state of various stores, such as the [Working File Store](https://github.com/opengraphica/opengraphica/blob/main/src/store/working-file.ts), to update renderer state
 
 Source Code:  
-https://github.com/opengraphica/opengraphica/blob/master/src/renderers/webgl2/frontend/renderer.ts
+https://github.com/opengraphica/opengraphica/blob/main/src/renderers/webgl2/frontend/renderer.ts
 
 ## Backend
 
 The renderer backend is designed to either run in the main UI thread or a web worker as needed. It runs the actual WebGL commands to update the main canvas.
 
 Source Code:  
-https://github.com/opengraphica/opengraphica/tree/master/src/renderers/webgl2/backend
+https://github.com/opengraphica/opengraphica/tree/main/src/renderers/webgl2/backend
 
 ### Backend Compositor
 
 The compositor "creates" new images, such as brush strokes and bucket fills, and composites (merges) them on existing layer textures.
 
 Source Code:  
-https://github.com/opengraphica/opengraphica/tree/master/src/renderers/webgl2/backend/compositor
+https://github.com/opengraphica/opengraphica/tree/main/src/renderers/webgl2/backend/compositor
 
 ### Backend Message Bus
 
-The renderer backend talks to the frontend through a [message bus](https://github.com/opengraphica/opengraphica/blob/master/src/renderers/webgl2/backend/message-bus.ts). This is to allow it to run in a web worker. Do not add anything to the backend that calls frontend code directly.
+The renderer backend talks to the frontend through a [message bus](https://github.com/opengraphica/opengraphica/blob/main/src/renderers/webgl2/backend/message-bus.ts). This is to allow it to run in a web worker. Do not add anything to the backend that calls frontend code directly.
 
 ## Layer Controllers
 
@@ -40,4 +40,4 @@ Each layer controller has these Typescript classes:
 * **mesh-controller.ts** - Runs in the backend, creates meshes, textures, and shaders and adds them to the three.js scene for drawing the layer.
 
 Source Code:  
-https://github.com/opengraphica/opengraphica/tree/master/src/renderers/webgl2/layers
+https://github.com/opengraphica/opengraphica/tree/main/src/renderers/webgl2/layers
