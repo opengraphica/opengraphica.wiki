@@ -14,7 +14,7 @@ Some features by design use your internet connection. For example, you can decid
 
 This aligns with the core value of **control**.
 
-## No Analytics
+## No Data Collection
 
 Besides the fact that as you access features of the application, only the necessary files to run each feature are downloaded from the server hosting OpenGraphica (thus server-side analytics are somewhat possible to vaguely tell which tools you are using), there are no trackers, analytics, or background data collection processes inside of the OpenGraphica codebase itself. Nothing inside OpenGraphica is collecting information about you, what you're working on, or how you use the tool.
 
